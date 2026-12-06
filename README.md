@@ -29,6 +29,7 @@ Lab Website: https://sites.google.com/iitgn.ac.in/madhav-pathak
 
 ---
 
+
 ### Circuit Diagram 
 
 <img width="1920" height="898" alt="TTGF0P3_LPCAS_FC_OTA" src="https://github.com/user-attachments/assets/aeb6fc26-683b-4cb5-b855-a58dbbf8db5d" />
