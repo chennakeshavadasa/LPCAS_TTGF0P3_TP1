@@ -27,7 +27,7 @@ if len(sys.argv) > 3:
         dc[(d["kind"], d["W"], d["L"])] += d["n"]
     for i, ((k, W, L), n) in enumerate(sorted(dc.items())):
         dev = "nfet_03v3" if k == "n" else "pfet_03v3"
-        rail, g = ("VGND", "VAPWR") if k == "n" else ("VAPWR", "VGND")
+        rail = g = "VGND" if k == "n" else "VAPWR"   # fill dummies, Vgs = 0
         out.append(f"XMC{k.upper()}{i} {rail} {g} {rail} {rail} {dev} L={L/1000:g}u W={W/1000:g}u nf=1 m={n}")
 out.append(".ends")
 open(sys.argv[2], "w").write("\n".join(out) + "\n")

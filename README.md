@@ -81,8 +81,8 @@ Lab Website: https://sites.google.com/iitgn.ac.in/madhav-pathak
 
 ### Layout
 
-Symmetric common-centroid layout: interdigitated input pair and loads, dummies on every row, decaps in the
-spare area, all devices in one orientation. DRC (magic and KLayout) clean, LVS match.
+Symmetric common-centroid layout: interdigitated input pair and loads, dummies on every row and fill dummies in the
+spare area (all with Vgs = 0), all devices in one orientation. DRC (magic and KLayout) clean, LVS match.
 
 <img width="600" alt="OTA core layout" src="docs/figures/layout_core.png" />
 

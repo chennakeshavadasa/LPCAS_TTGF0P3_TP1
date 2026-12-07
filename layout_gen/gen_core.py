@@ -14,8 +14,8 @@ guard ring has the same width, so the core is one compact rectangle.
                              T = M10 tail (10), symmetric about both axes; X = inner dummy
   p+ ring  N4  NMOS bias     C | D M19 M20 M21 D | C
 
-  D = dummy (gate, source, drain on the rail), C = decap (NMOS: gate VAPWR, S/D VGND; PMOS: gate VGND,
-  S/D VAPWR). Every unit, dummy and decap has the same orientation: vertical gate, source left, drain right,
+  D = dummy (gate, source, drain on the rail), C = long fill dummy at the row ends (all terminals on the rail,
+  like D: no gate-oxide stress; they were VAPWR-VGND decaps before). Every unit, dummy and decap has the same orientation: vertical gate, source left, drain right,
   gate contact on top.
 
 Routing: gates go up to m2 tracks above the row, S/D m1 stripes go down to m2 tracks below the row. Signal
@@ -57,7 +57,7 @@ DEV = {
     "M21": ("n", 1000, 1000, "net4", "VBIASCN", "VBIASCN"),
 }
 RAIL = {"n": "VGND", "p": "VAPWR"}
-DECAP_GATE = {"n": "VAPWR", "p": "VGND"}
+DECAP_GATE = {"n": "VGND", "p": "VAPWR"}   # fill devices: gate on the rail too (Vgs = 0, no oxide stress)
 
 # ------------------------------------------------------------------------------------------- buses
 BUS_PAIRS = [   # (left, right), innermost first
@@ -141,7 +141,7 @@ def place_row(blk, units, top_nets, bot_nets, ytop_band):
     Ld = free - 2 * (SDW + (20 if W < 360 else 0))
     Ld = (Ld // 10) * 10
     has_dec = Ld >= DEC_MIN
-    tops = list(top_nets) + [rail] + ([DECAP_GATE[kind]] if has_dec else [])
+    tops = list(top_nets) + [rail] + ([DECAP_GATE[kind]] if has_dec and DECAP_GATE[kind] != rail else [])
     bots = list(bot_nets) + [rail]
     nt = len(tops)
     yd = ytop_band - (1050 + (nt - 1) * TRK_P + TRK_W // 2) - W

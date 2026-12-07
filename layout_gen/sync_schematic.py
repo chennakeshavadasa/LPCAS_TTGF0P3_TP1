@@ -26,7 +26,7 @@ GEOM = ('ad="\'int((nf+1)/2) * W/nf * 0.18u\'"\npd="\'2*int((nf+1)/2) * (W/nf + 
 
 def sch_block():
     """one row: each device with D, S and B tied by a short wire (one label) and the gate labelled on the left"""
-    out = [f"T {{{TAG}: layout dummies (all terminals on the rail) and VAPWR-VGND decoupling capacitors}} "
+    out = [f"T {{{TAG}: layout dummies and row-end fill dummies, all terminals on the rail (Vgs = 0)}} "
            "100 120 0 0 0.4 0.4 {}"]
     x, y = 160, 260
     for k, (name, d, g, s, b, model, L, W, m) in enumerate(devs):
