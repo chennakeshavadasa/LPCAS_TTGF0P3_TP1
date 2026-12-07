@@ -187,9 +187,9 @@ N 560 -370 560 -310 {lab=VBIASCP}
 N 840 -300 840 -240 {lab=vs_diffpair}
 C {symbols/nfet_03v3.sym} 1200 -330 0 1 {name=M1
 L=1u
-W=4u
+W=2u
 nf=1
-m=1
+m=2
 ad="'int((nf+1)/2) * W/nf * 0.18u'"
 pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
 as="'int((nf+2)/2) * W/nf * 0.18u'"
@@ -201,9 +201,9 @@ spiceprefix=X
 }
 C {symbols/nfet_03v3.sym} 1440 -330 0 0 {name=M2
 L=1u
-W=4u
+W=2u
 nf=1
-m=1
+m=2
 ad="'int((nf+1)/2) * W/nf * 0.18u'"
 pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
 as="'int((nf+2)/2) * W/nf * 0.18u'"
@@ -215,9 +215,9 @@ spiceprefix=X
 }
 C {symbols/pfet_03v3.sym} 1440 -550 0 0 {name=M5
 L=0.3u
-W=3u
+W=1.5u
 nf=1
-m=1
+m=2
 ad="'int((nf+1)/2) * W/nf * 0.18u'"
 pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
 as="'int((nf+2)/2) * W/nf * 0.18u'"
@@ -229,9 +229,9 @@ spiceprefix=X
 }
 C {symbols/pfet_03v3.sym} 1200 -550 0 1 {name=M6
 L=0.3u
-W=3u
+W=1.5u
 nf=1
-m=1
+m=2
 ad="'int((nf+1)/2) * W/nf * 0.18u'"
 pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
 as="'int((nf+2)/2) * W/nf * 0.18u'"
@@ -585,3 +585,290 @@ C {noconn.sym} 1910 -30 0 0 {name=l44}
 C {noconn.sym} 1910 -10 0 0 {name=l45}
 C {noconn.sym} 1910 10 0 0 {name=l46}
 C {noconn.sym} 1910 30 0 0 {name=l47}
+T {LAYOUT_DUMMIES_AND_DECAPS: layout dummies (all terminals on the rail) and VAPWR-VGND decoupling capacitors} 100 120 0 0 0.4 0.4 {}
+C {symbols/nfet_03v3.sym} 140 260 0 0 {name=MDN0
+L=1u
+W=1u
+nf=1
+m=2
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'" nrs="'0.18u / W'"
+sa=0 sb=0 sd=0
+model=nfet_03v3
+spiceprefix=X
+}
+N 160 230 190 230 {lab=VGND}
+C {lab_pin.sym} 190 230 0 0 {name=l_MDN0_d sig_type=std_logic lab=VGND}
+N 160 290 190 290 {lab=VGND}
+C {lab_pin.sym} 190 290 0 0 {name=l_MDN0_s sig_type=std_logic lab=VGND}
+N 120 260 90 260 {lab=VGND}
+C {lab_pin.sym} 90 260 2 0 {name=l_MDN0_g sig_type=std_logic lab=VGND}
+N 160 260 190 260 {lab=VGND}
+C {lab_pin.sym} 190 260 0 0 {name=l_MDN0_b sig_type=std_logic lab=VGND}
+C {symbols/nfet_03v3.sym} 280 260 0 0 {name=MDN1
+L=1u
+W=2u
+nf=1
+m=2
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'" nrs="'0.18u / W'"
+sa=0 sb=0 sd=0
+model=nfet_03v3
+spiceprefix=X
+}
+N 300 230 330 230 {lab=VGND}
+C {lab_pin.sym} 330 230 0 0 {name=l_MDN1_d sig_type=std_logic lab=VGND}
+N 300 290 330 290 {lab=VGND}
+C {lab_pin.sym} 330 290 0 0 {name=l_MDN1_s sig_type=std_logic lab=VGND}
+N 260 260 230 260 {lab=VGND}
+C {lab_pin.sym} 230 260 2 0 {name=l_MDN1_g sig_type=std_logic lab=VGND}
+N 300 260 330 260 {lab=VGND}
+C {lab_pin.sym} 330 260 0 0 {name=l_MDN1_b sig_type=std_logic lab=VGND}
+C {symbols/nfet_03v3.sym} 420 260 0 0 {name=MDN2
+L=3u
+W=2u
+nf=1
+m=7
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'" nrs="'0.18u / W'"
+sa=0 sb=0 sd=0
+model=nfet_03v3
+spiceprefix=X
+}
+N 440 230 470 230 {lab=VGND}
+C {lab_pin.sym} 470 230 0 0 {name=l_MDN2_d sig_type=std_logic lab=VGND}
+N 440 290 470 290 {lab=VGND}
+C {lab_pin.sym} 470 290 0 0 {name=l_MDN2_s sig_type=std_logic lab=VGND}
+N 400 260 370 260 {lab=VGND}
+C {lab_pin.sym} 370 260 2 0 {name=l_MDN2_g sig_type=std_logic lab=VGND}
+N 440 260 470 260 {lab=VGND}
+C {lab_pin.sym} 470 260 0 0 {name=l_MDN2_b sig_type=std_logic lab=VGND}
+C {symbols/nfet_03v3.sym} 560 260 0 0 {name=MDN3
+L=1u
+W=8.5u
+nf=1
+m=4
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'" nrs="'0.18u / W'"
+sa=0 sb=0 sd=0
+model=nfet_03v3
+spiceprefix=X
+}
+N 580 230 610 230 {lab=VGND}
+C {lab_pin.sym} 610 230 0 0 {name=l_MDN3_d sig_type=std_logic lab=VGND}
+N 580 290 610 290 {lab=VGND}
+C {lab_pin.sym} 610 290 0 0 {name=l_MDN3_s sig_type=std_logic lab=VGND}
+N 540 260 510 260 {lab=VGND}
+C {lab_pin.sym} 510 260 2 0 {name=l_MDN3_g sig_type=std_logic lab=VGND}
+N 580 260 610 260 {lab=VGND}
+C {lab_pin.sym} 610 260 0 0 {name=l_MDN3_b sig_type=std_logic lab=VGND}
+C {symbols/pfet_03v3.sym} 700 260 0 0 {name=MDP4
+L=0.3u
+W=0.3u
+nf=1
+m=2
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'" nrs="'0.18u / W'"
+sa=0 sb=0 sd=0
+model=pfet_03v3
+spiceprefix=X
+}
+N 720 290 750 290 {lab=VAPWR}
+C {lab_pin.sym} 750 290 0 0 {name=l_MDP4_d sig_type=std_logic lab=VAPWR}
+N 720 230 750 230 {lab=VAPWR}
+C {lab_pin.sym} 750 230 0 0 {name=l_MDP4_s sig_type=std_logic lab=VAPWR}
+N 680 260 650 260 {lab=VAPWR}
+C {lab_pin.sym} 650 260 2 0 {name=l_MDP4_g sig_type=std_logic lab=VAPWR}
+N 720 260 750 260 {lab=VAPWR}
+C {lab_pin.sym} 750 260 0 0 {name=l_MDP4_b sig_type=std_logic lab=VAPWR}
+C {symbols/pfet_03v3.sym} 840 260 0 0 {name=MDP5
+L=0.3u
+W=1.5u
+nf=1
+m=2
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'" nrs="'0.18u / W'"
+sa=0 sb=0 sd=0
+model=pfet_03v3
+spiceprefix=X
+}
+N 860 290 890 290 {lab=VAPWR}
+C {lab_pin.sym} 890 290 0 0 {name=l_MDP5_d sig_type=std_logic lab=VAPWR}
+N 860 230 890 230 {lab=VAPWR}
+C {lab_pin.sym} 890 230 0 0 {name=l_MDP5_s sig_type=std_logic lab=VAPWR}
+N 820 260 790 260 {lab=VAPWR}
+C {lab_pin.sym} 790 260 2 0 {name=l_MDP5_g sig_type=std_logic lab=VAPWR}
+N 860 260 890 260 {lab=VAPWR}
+C {lab_pin.sym} 890 260 0 0 {name=l_MDP5_b sig_type=std_logic lab=VAPWR}
+C {symbols/pfet_03v3.sym} 980 260 0 0 {name=MDP6
+L=1u
+W=8u
+nf=1
+m=4
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'" nrs="'0.18u / W'"
+sa=0 sb=0 sd=0
+model=pfet_03v3
+spiceprefix=X
+}
+N 1000 290 1030 290 {lab=VAPWR}
+C {lab_pin.sym} 1030 290 0 0 {name=l_MDP6_d sig_type=std_logic lab=VAPWR}
+N 1000 230 1030 230 {lab=VAPWR}
+C {lab_pin.sym} 1030 230 0 0 {name=l_MDP6_s sig_type=std_logic lab=VAPWR}
+N 960 260 930 260 {lab=VAPWR}
+C {lab_pin.sym} 930 260 2 0 {name=l_MDP6_g sig_type=std_logic lab=VAPWR}
+N 1000 260 1030 260 {lab=VAPWR}
+C {lab_pin.sym} 1030 260 0 0 {name=l_MDP6_b sig_type=std_logic lab=VAPWR}
+C {symbols/nfet_03v3.sym} 1120 260 0 0 {name=MCN0
+L=8u
+W=1u
+nf=1
+m=2
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'" nrs="'0.18u / W'"
+sa=0 sb=0 sd=0
+model=nfet_03v3
+spiceprefix=X
+}
+N 1140 230 1170 230 {lab=VGND}
+C {lab_pin.sym} 1170 230 0 0 {name=l_MCN0_d sig_type=std_logic lab=VGND}
+N 1140 290 1170 290 {lab=VGND}
+C {lab_pin.sym} 1170 290 0 0 {name=l_MCN0_s sig_type=std_logic lab=VGND}
+N 1100 260 1070 260 {lab=VAPWR}
+C {lab_pin.sym} 1070 260 2 0 {name=l_MCN0_g sig_type=std_logic lab=VAPWR}
+N 1140 260 1170 260 {lab=VGND}
+C {lab_pin.sym} 1170 260 0 0 {name=l_MCN0_b sig_type=std_logic lab=VGND}
+C {symbols/nfet_03v3.sym} 1260 260 0 0 {name=MCN1
+L=6.89u
+W=2u
+nf=1
+m=2
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'" nrs="'0.18u / W'"
+sa=0 sb=0 sd=0
+model=nfet_03v3
+spiceprefix=X
+}
+N 1280 230 1310 230 {lab=VGND}
+C {lab_pin.sym} 1310 230 0 0 {name=l_MCN1_d sig_type=std_logic lab=VGND}
+N 1280 290 1310 290 {lab=VGND}
+C {lab_pin.sym} 1310 290 0 0 {name=l_MCN1_s sig_type=std_logic lab=VGND}
+N 1240 260 1210 260 {lab=VAPWR}
+C {lab_pin.sym} 1210 260 2 0 {name=l_MCN1_g sig_type=std_logic lab=VAPWR}
+N 1280 260 1310 260 {lab=VGND}
+C {lab_pin.sym} 1310 260 0 0 {name=l_MCN1_b sig_type=std_logic lab=VGND}
+C {symbols/nfet_03v3.sym} 1400 260 0 0 {name=MCN2
+L=6.89u
+W=8.5u
+nf=1
+m=4
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'" nrs="'0.18u / W'"
+sa=0 sb=0 sd=0
+model=nfet_03v3
+spiceprefix=X
+}
+N 1420 230 1450 230 {lab=VGND}
+C {lab_pin.sym} 1450 230 0 0 {name=l_MCN2_d sig_type=std_logic lab=VGND}
+N 1420 290 1450 290 {lab=VGND}
+C {lab_pin.sym} 1450 290 0 0 {name=l_MCN2_s sig_type=std_logic lab=VGND}
+N 1380 260 1350 260 {lab=VAPWR}
+C {lab_pin.sym} 1350 260 2 0 {name=l_MCN2_g sig_type=std_logic lab=VAPWR}
+N 1420 260 1450 260 {lab=VGND}
+C {lab_pin.sym} 1450 260 0 0 {name=l_MCN2_b sig_type=std_logic lab=VGND}
+C {symbols/pfet_03v3.sym} 1540 260 0 0 {name=MCP3
+L=8.83u
+W=0.3u
+nf=1
+m=2
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'" nrs="'0.18u / W'"
+sa=0 sb=0 sd=0
+model=pfet_03v3
+spiceprefix=X
+}
+N 1560 290 1590 290 {lab=VAPWR}
+C {lab_pin.sym} 1590 290 0 0 {name=l_MCP3_d sig_type=std_logic lab=VAPWR}
+N 1560 230 1590 230 {lab=VAPWR}
+C {lab_pin.sym} 1590 230 0 0 {name=l_MCP3_s sig_type=std_logic lab=VAPWR}
+N 1520 260 1490 260 {lab=VGND}
+C {lab_pin.sym} 1490 260 2 0 {name=l_MCP3_g sig_type=std_logic lab=VGND}
+N 1560 260 1590 260 {lab=VAPWR}
+C {lab_pin.sym} 1590 260 0 0 {name=l_MCP3_b sig_type=std_logic lab=VAPWR}
+C {symbols/pfet_03v3.sym} 1680 260 0 0 {name=MCP4
+L=8.99u
+W=1.5u
+nf=1
+m=2
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'" nrs="'0.18u / W'"
+sa=0 sb=0 sd=0
+model=pfet_03v3
+spiceprefix=X
+}
+N 1700 290 1730 290 {lab=VAPWR}
+C {lab_pin.sym} 1730 290 0 0 {name=l_MCP4_d sig_type=std_logic lab=VAPWR}
+N 1700 230 1730 230 {lab=VAPWR}
+C {lab_pin.sym} 1730 230 0 0 {name=l_MCP4_s sig_type=std_logic lab=VAPWR}
+N 1660 260 1630 260 {lab=VGND}
+C {lab_pin.sym} 1630 260 2 0 {name=l_MCP4_g sig_type=std_logic lab=VGND}
+N 1700 260 1730 260 {lab=VAPWR}
+C {lab_pin.sym} 1730 260 0 0 {name=l_MCP4_b sig_type=std_logic lab=VAPWR}
+C {symbols/pfet_03v3.sym} 1820 260 0 0 {name=MCP5
+L=4.67u
+W=8u
+nf=1
+m=4
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'" nrs="'0.18u / W'"
+sa=0 sb=0 sd=0
+model=pfet_03v3
+spiceprefix=X
+}
+N 1840 290 1870 290 {lab=VAPWR}
+C {lab_pin.sym} 1870 290 0 0 {name=l_MCP5_d sig_type=std_logic lab=VAPWR}
+N 1840 230 1870 230 {lab=VAPWR}
+C {lab_pin.sym} 1870 230 0 0 {name=l_MCP5_s sig_type=std_logic lab=VAPWR}
+N 1800 260 1770 260 {lab=VGND}
+C {lab_pin.sym} 1770 260 2 0 {name=l_MCP5_g sig_type=std_logic lab=VGND}
+N 1840 260 1870 260 {lab=VAPWR}
+C {lab_pin.sym} 1870 260 0 0 {name=l_MCP5_b sig_type=std_logic lab=VAPWR}

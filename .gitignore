@@ -9,3 +9,5 @@ test/sim_build
 test/__pycache__/
 test/results.xml
 test/gate_level_netlist.v
+layout_gen/build/
+layout_gen/__pycache__/
