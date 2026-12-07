@@ -80,7 +80,25 @@ Lab Website: https://sites.google.com/iitgn.ac.in/madhav-pathak
 ---
 
 ### Layout
-<img width="3288" height="3254" alt="image" src="https://github.com/user-attachments/assets/53cf05fc-8fbf-4d8f-a5aa-2e8ceaeac1ca" />
+
+Symmetric common-centroid layout: interdigitated input pair and loads, dummies on every row, decaps in the
+spare area, all devices in one orientation. DRC (magic and KLayout) clean, LVS match.
+
+<img width="600" alt="OTA core layout" src="docs/figures/layout_core.png" />
+
+### Post-layout verification and runnable testbenches
+
+* [Layout, schematic vs RCX comparison and mismatch Monte Carlo](docs/post_layout_verification.md)
+* xschem testbenches for the schematic and the RCX view: [SCH/XSCHEM_TB](SCH/XSCHEM_TB)
+  (STB, CMRR, DC/PSRR/TRAN, Monte Carlo)
+
+| Typical | Schematic | RCX |
+|---|---|---|
+| A0 | 79.79 dB | 79.78 dB |
+| UGF | 381.2 kHz | 380.9 kHz |
+| Phase margin | 89.35 deg | 89.06 deg |
+| Supply current | 18.75 uA | 18.75 uA |
+| Input offset sigma (mismatch MC, 200 runs) | 1.59 mV | 1.62 mV |
 
 
 

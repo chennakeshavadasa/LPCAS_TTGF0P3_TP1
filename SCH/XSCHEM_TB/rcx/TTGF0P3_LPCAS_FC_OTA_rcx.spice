@@ -862,7 +862,7 @@ C343 VAPWR.n48 VGND 0.38948f
 
 
 * wrapper with the pin order of TTGF0P3_LPCAS_FC_OTA.sym 
-.subckt TTGF0P3_LPCAS_FC_OTA_rcx ua[5] ua[4] ui_in[0] ui_in[1] ui_in[2] ui_in[3] ui_in[4] VAPWR ui_in[5] ui_in[6] ui_in[7] uio_in[0] uio_in[1] uio_in[2] uio_in[3] uio_in[4] uio_in[5] uio_in[6] uio_in[7] uio_oe[0] uio_oe[1] uio_oe[2] uio_oe[3] uio_oe[4] uio_oe[5] uio_oe[6] ua[3] uio_oe[7] uio_out[0] uio_out[1] ua[1] ua[0] uio_out[2] uio_out[3] uio_out[4] uio_out[5] uio_out[6] uio_out[7] uo_out[0] uo_out[1] uo_out[2] uo_out[3] uo_out[4] uo_out[5] uo_out[6] VGND uo_out[7] clk rst_n ena VDPWR ua[2]
+.subckt TTGF0P3_LPCAS_FC_OTA_rcx ua[1] ua[0] ua[2] ua[3] VAPWR VGND
 Xrcx clk ena rst_n ua[0] ua[1] ua[2] ua[3] ua[4] ua[5] ua[6] ua[7] ui_in[0] ui_in[1] ui_in[2] ui_in[3] ui_in[4] ui_in[5] ui_in[6] ui_in[7] uio_in[0] uio_in[1] uio_in[2] uio_in[3] uio_in[4] uio_in[5] uio_in[6] uio_in[7] uio_oe[0] uio_oe[1] uio_oe[2] uio_oe[3] uio_oe[4] uio_oe[5] uio_oe[6] uio_oe[7] uio_out[0] uio_out[1] uio_out[2] uio_out[3] uio_out[4] uio_out[5] uio_out[6] uio_out[7] uo_out[0] uo_out[1] uo_out[2] uo_out[3] uo_out[4] uo_out[5] uo_out[6] uo_out[7] VGND VAPWR VDPWR tt_um_rcx
 * unused pads: 1 Tohm to VGND so that the DC operating point is defined (no effect on the OTA)
 Rnc0 clk VGND 1e12
@@ -912,4 +912,5 @@ Rnc47 uo_out[4] VGND 1e12
 Rnc48 uo_out[5] VGND 1e12
 Rnc49 uo_out[6] VGND 1e12
 Rnc50 uo_out[7] VGND 1e12
+Rnc53 VDPWR VGND 1e12
 .ends

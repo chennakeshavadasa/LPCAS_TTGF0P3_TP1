@@ -18,12 +18,11 @@ SYM = os.path.join(HERE, "..", "XSCHEM", "TTGF0P3_LPCAS_FC_OTA.sym")
 RCX_IN = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "..", "layout_gen", "build", "pex",
                                                               "tt_um_rcx.spice")
 sym = open(SYM).read()
-PINS = re.findall(r"^B 5 \S+ (\S+) \S+ \S+ \{name=(\S+)", sym, re.M)
-PIN_Y = {n: float(y) + 2.5 for y, n in PINS}
-ORDER = [n for _, n in PINS]
+PINS = re.findall(r"^B 5 (\S+) (\S+) \S+ \S+ \{name=(\S+)", sym, re.M)
+PIN_XY = {n: (round(float(x) + 2.5), round(float(y) + 2.5)) for x, y, n in PINS}
+ORDER = [n for _, _, n in PINS]
 
 # ------------------------------------------------------------------ RCX symbol and netlist
-USED = {"ua[0]", "ua[1]", "ua[2]", "ua[3]", "VAPWR", "VGND", "VDPWR"}
 os.makedirs(os.path.join(HERE, "rcx"), exist_ok=True)
 rsym = sym.replace('format="@name @pinlist @symname"',
                    'format="@name @pinlist TTGF0P3_LPCAS_FC_OTA_rcx"\n'
@@ -38,7 +37,7 @@ if os.path.exists(RCX_IN):
             ".subckt TTGF0P3_LPCAS_FC_OTA_rcx " + " ".join(ORDER),
             "Xrcx " + " ".join(p for p in rpins) + " tt_um_rcx"] + \
            ["* unused pads: 1 Tohm to VGND so that the DC operating point is defined (no effect on the OTA)"] + \
-           [f"Rnc{i} {p} VGND 1e12" for i, p in enumerate(rpins) if p not in USED] + [".ends", ""]
+           [f"Rnc{i} {p} VGND 1e12" for i, p in enumerate(rpins) if p not in ORDER] + [".ends", ""]
     head = ("* RC extraction (magic, extresist, coupling caps) of the whole Tiny Tapeout tile\n"
             "* tt_um_LPCAS_TTGF0P3_TP1: OTA core, pad routes and power straps. Devices are nfet_03v3 / pfet_03v3,\n"
             "* one instance per layout unit (m = 1), so the PDK mismatch model gives one random draw per unit.\n")
@@ -74,9 +73,16 @@ class Sch:
         sym = "TTGF0P3_LPCAS_FC_OTA_rcx.sym" if view == "rcx" else "TTGF0P3_LPCAS_FC_OTA.sym"
         self.add(f"C {{{sym}}} {x} {y} 0 0 {{name={name}}}")
         for pin, net in nets.items():
-            py = y + PIN_Y[pin]
-            self.add(f"N {x + 150} {py} {x + 230} {py} {{lab={net}}}")
-            self.lab(x + 230, py, net, 2)
+            px, py = PIN_XY[pin]
+            px, py = x + px, y + py
+            if abs(px - x) >= 150:                 # left / right side: horizontal stub, label outward
+                ex = px + (80 if px > x else -80)
+                self.add(f"N {px} {py} {ex} {py} {{lab={net}}}")
+                self.lab(ex, py, net, 2 if px > x else 0)
+            else:                                  # top / bottom: vertical stub, label at its end
+                ey = py + (-60 if py < y else 60)
+                self.add(f"N {px} {py} {px} {ey} {{lab={net}}}")
+                self.lab(px, ey, net, 2)
 
     def text(self, x, y, s, size=0.35):
         self.add(f"T {{{s}}} {x} {y} 0 0 {size} {size} {{}}")
@@ -90,8 +96,7 @@ class Sch:
 
 
 def dut_nets(inp, inn, out, bias="VBIAS"):
-    return {"ua[1]": inp, "ua[0]": inn, "ua[2]": bias, "ua[3]": out, "VAPWR": "VDD", "VDPWR": "VDD",
-            "VGND": "0"}
+    return {"ua[1]": inp, "ua[0]": inn, "ua[2]": bias, "ua[3]": out, "VAPWR": "VDD", "VGND": "0"}
 
 
 def common(s):
@@ -181,12 +186,12 @@ def tb(kind, view):
         out = "VOUT" if kind == "stb" else "VOUT_DM"
         inn = "VINN" if kind == "stb" else "VINN_DM"
         s.two("vsource.sym", -350, -420, "VIP", "dc 1.5 ac 1", "VICM", "0")
-        s.dut(view, 0, 0, "x1", dut_nets("VICM", inn, out))
+        s.dut(view, 0, -420, "x1", dut_nets("VICM", inn, out))
         s.two("ind.sym", 400, -420, "LF", "1G", out, inn)
         s.two("capa.sym", 560, -420, "CF", "1G", inn, "0", "m=1")
         s.two("capa.sym", 720, -420, "CL", "50p", out, "0", "m=1")
         if kind == "cmrr":
-            s.dut(view, 0, 1150, "x2", dut_nets("VICM", "VINN_CM", "VOUT_CM"))
+            s.dut(view, 0, 730, "x2", dut_nets("VICM", "VINN_CM", "VOUT_CM"))
             s.two("ind.sym", 400, 730, "LF2", "1G", "VOUT_CM", "VINN_CM")
             s.two("capa.sym", 560, 730, "CF2", "1G", "VINN_CM", "VICM", "m=1")
             s.two("capa.sym", 720, 730, "CL2", "50p", "VOUT_CM", "0", "m=1")
@@ -195,7 +200,7 @@ def tb(kind, view):
         s.two("vsource.sym", -350, -420, "VIN", val, "VIN", "0")
         if kind == "dc_psrr_tran":
             s.s = [x.replace('name=VDD value="3.3"', 'name=VDD value="dc 3.3 ac 1"') for x in s.s]
-        s.dut(view, 0, 0, "x1", dut_nets("VIN", "VOUT", "VOUT"))
+        s.dut(view, 0, -420, "x1", dut_nets("VIN", "VOUT", "VOUT"))
         s.two("capa.sym", 400, -420, "CL", "50p", "VOUT", "0", "m=1")
     s.code(950, -560, "SIM", CTRL[kind])
     s.save(os.path.join(HERE, f"tb_ota_{kind}_{view}.sch"))
