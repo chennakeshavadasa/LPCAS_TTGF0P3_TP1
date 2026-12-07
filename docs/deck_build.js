@@ -149,7 +149,8 @@ img(s, "cmp_psrr_cmrr.png", 0.4, 1.2, 12.5, 4.0, "PSRR and CMRR plot");
 bullets(s, [
   "Identical up to about 100 kHz: PSRR 78.1 dB and CMRR 97.4 dB at 10 Hz in both views",
   "At 1 MHz: PSRR 84.5 to 68.3 dB, CMRR 91.3 to 73.5 dB",
-  "Likely cause: VDD couples 10.5 fF onto ip_rhs_dr but 8.3 fF onto ip_lhs_dr; the 2.2 fF difference turns supply ripple into a differential signal. A metal shield or more symmetric power routing over the folding nodes would recover most of it",
+  "PSRR: the ripple currents of the two halves cancel less well because wiring loads ip_rhs_dr (31.2 fF) more than ip_lhs_dr (28.4 fF) and vbp_diode (27.7 fF); VDD coupling itself changes it by under 1 dB",
+  "CMRR: left/right asymmetry of input and folding-node coupling; equalising the mirrored pairs gives 84.6 dB at 1 MHz",
 ], 0.5, 5.3, 12.3, 1.7, 14);
 
 // ------------------------------------------------------------------ 8 DC and transient
