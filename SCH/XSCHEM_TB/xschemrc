@@ -1,0 +1,14 @@
+# xschemrc of the OTA testbenches. Start xschem from this directory (cd SCH/XSCHEM_TB; xschem tb_ota_stb_sch.sch).
+# Needs an open_pdks install of gf180mcuD: PDK_ROOT set (and PDK, default gf180mcuD).
+if {![info exists env(PDK)]} {set env(PDK) gf180mcuD}
+if {[info exists env(PDK_ROOT)] && [file exists $env(PDK_ROOT)/$env(PDK)/libs.tech/xschem/xschemrc]} {
+  source $env(PDK_ROOT)/$env(PDK)/libs.tech/xschem/xschemrc
+} else {
+  puts stderr "PDK_ROOT is not set or has no $env(PDK)/libs.tech/xschem/xschemrc"
+}
+set OTA_TB_DIR [file normalize [file dirname [info script]]]
+# the OTA schematic and symbol, then this directory (RCX symbol)
+append XSCHEM_LIBRARY_PATH :$OTA_TB_DIR/../XSCHEM
+append XSCHEM_LIBRARY_PATH :$OTA_TB_DIR
+# simulations run in ./simulations next to the testbenches
+set netlist_dir $OTA_TB_DIR/simulations
