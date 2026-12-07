@@ -98,7 +98,7 @@ spare area (all with Vgs = 0), all devices in one orientation. DRC (magic and KL
 | UGF | 381.2 kHz | 380.9 kHz |
 | Phase margin | 89.35 deg | 89.06 deg |
 | Supply current | 18.75 uA | 18.75 uA |
-| Input offset sigma (mismatch MC, 200 runs) | 1.59 mV | 1.62 mV |
+| Input offset sigma (mismatch MC, 200 runs) | 1.59 mV | 1.70 mV |
 
 
 

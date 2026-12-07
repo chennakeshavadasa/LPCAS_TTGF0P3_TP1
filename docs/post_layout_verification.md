@@ -15,7 +15,7 @@ All results: VDD = 3.3 V, 2 MΩ bias resistor from VDD to `ua[2]`, CL = 50 pF, V
 | LVS, netgen, tile vs schematic netlist (dummies and fill dummies included) | circuits match uniquely |
 | Tiny Tapeout GitHub actions (gds, precheck, viewer, docs) | pass |
 | Schematic vs RCX, typical: A0 / UGF / PM | 79.79 / 79.78 dB, 381.2 / 380.9 kHz, 89.35 / 89.06 deg |
-| Mismatch Monte Carlo, typical, 200 runs: sigma(Vos) | 1.59 mV schematic, 1.62 mV RCX |
+| Mismatch Monte Carlo, typical, 200 runs: sigma(Vos) | 1.59 mV schematic, 1.70 mV RCX |
 
 The only differences larger than 1 % are PSRR and CMRR at 1 MHz. Section 5 explains them.
 
@@ -103,17 +103,18 @@ power straps are included.
 |---|---|---|---|---|---|---|---|---|---|---|
 | A0 (dB) | 79.79 | 79.78 | 79.18 | 79.18 | 80.18 | 80.18 | 80.6 | 80.6 | 78.86 | 78.86 |
 | UGF (kHz) | 381.2 | 380.9 | 405 | 404.7 | 358.2 | 357.9 | 397.4 | 397.2 | 365.1 | 364.9 |
-| phase margin (deg) | 89.35 | 89.06 | 89.35 | 89.06 | 89.34 | 89.05 | 89.33 | 89.03 | 89.36 | 89.09 |
+| phase margin (deg) | 89.35 | 89.06 | 89.35 | 89.07 | 89.34 | 89.06 | 89.33 | 89.03 | 89.36 | 89.09 |
 | supply current (uA) | 18.75 | 18.75 | 19.68 | 19.68 | 17.85 | 17.84 | 19.37 | 19.37 | 18.14 | 18.14 |
 | PSRR @ 10 Hz (dB) | 78.11 | 78.11 | 76.81 | 76.82 | 79.07 | 79.08 | 79.44 | 79.44 | 76.65 | 76.66 |
-| PSRR @ 1 MHz (dB) | 84.52 | 68.34 | 84.93 | 68.7 | 83.41 | 67.99 | 85.69 | 68.51 | 83.41 | 68.18 |
+| PSRR @ 1 MHz (dB) | 84.52 | 68.63 | 84.93 | 69 | 83.41 | 68.27 | 85.69 | 68.8 | 83.41 | 68.46 |
 | CMRR @ 10 Hz (dB) | 97.37 | 97.38 | 96.85 | 96.86 | 98 | 98.01 | 99.83 | 99.84 | 95 | 95.01 |
-| CMRR @ 1 MHz (dB) | 91.29 | 73.51 | 93.36 | 74.1 | 89.46 | 72.92 | 91.31 | 73.83 | 91.5 | 73.2 |
-| systematic offset @ 1.5 V (mV) | 0.1136 | 0.1136 | 0.1444 | 0.1444 | 0.09108 | 0.09111 | 0.0907 | 0.09074 | 0.1433 | 0.1433 |
+| CMRR @ 1 MHz (dB) | 91.29 | 73.66 | 93.36 | 74.25 | 89.46 | 73.07 | 91.31 | 73.98 | 91.5 | 73.35 |
+| systematic offset @ 1.5 V (mV) | 0.1136 | 0.1114 | 0.1444 | 0.1444 | 0.09108 | 0.09111 | 0.0907 | 0.09073 | 0.1433 | 0.1433 |
 | swing low end (V) | 0.42 | 0.42 | 0.33 | 0.33 | 0.52 | 0.52 | 0.34 | 0.34 | 0.5 | 0.5 |
 | swing high end (V) | 3.21 | 3.21 | 3.21 | 3.21 | 3.21 | 3.21 | 3.21 | 3.21 | 3.22 | 3.21 |
-| slew rate (V/us) | 0.26 | 0.2904 | 0.2679 | 0.2993 | 0.252 | 0.2823 | 0.2672 | 0.2981 | 0.2535 | 0.2834 |
-| CMRR @ 10 kHz (dB) | 97.37 | 97.28 | 96.85 | 96.78 | 98.01 | 97.88 | 99.84 | 99.68 | 95 | 94.94 |
+| slew rate (V/us) | 0.26 | 0.2902 | 0.2679 | 0.2989 | 0.252 | 0.2822 | 0.2672 | 0.2979 | 0.2535 | 0.2831 |
+| CMRR @ 10 kHz (dB) | 97.37 | 97.28 | 96.85 | 96.79 | 98.01 | 97.88 | 99.84 | 99.68 | 95 | 94.95 |
+| settling to 10 mV (us) | 5.241 | 5.231 | 5.022 | 5.01 | 5.472 | 5.472 | 5.026 | 5.031 | 5.46 | 5.449 |
 | settling to 10 mV (us) | 5.241 | 5.231 | 5.022 | 5.008 | 5.472 | 5.471 | 5.026 | 5.03 | 5.46 | 5.449 |
 
 The slew rate in the table is the largest dV/dt. In the RCX run that value comes from the first 20 ns of the
@@ -122,7 +123,7 @@ views: 0.214 V/µs. The settling time (5.2 µs) matches too.
 
 ## 5. Where the layout shows up
 
-* **PSRR at 1 MHz: 84.5 dB (schematic) vs 68.3 dB (RCX).** Above 100 kHz the PSRR depends on how well the supply
+* **PSRR at 1 MHz: 84.5 dB (schematic) vs 68.6 dB (RCX).** Above 100 kHz the PSRR depends on how well the supply
   ripple currents of the two halves of the folded cascode cancel. That cancellation depends on the capacitance
   balance between the folding nodes and the mirror node. The wiring adds 28.4 fF on `ip_lhs_dr`, 27.7 fF on
   `vbp_diode` and 31.2 fF on `ip_rhs_dr`. Experiments on the extracted netlist (`layout_gen/sim/psrr_debug.py`):
@@ -131,7 +132,7 @@ views: 0.214 V/µs. The settling time (5.2 µs) matches too.
   * adding 10 fF on `ip_rhs_dr` raises it to 73.5 dB, and adding it on `ip_lhs_dr` lowers it.
 
   At 10 Hz the two views agree (78.1 dB).
-* **CMRR at 1 MHz: 91.3 dB vs 73.5 dB.** The cause is the left/right asymmetry of the coupling between the
+* **CMRR at 1 MHz: 91.3 dB vs 73.7 dB.** The cause is the left/right asymmetry of the coupling between the
   inputs, the folding nodes and the output (for example, `vout`/`vinn` 8.7 fF against `vbp_diode`/`vinp` 4.2 fF).
   Making every mirrored pair of coupling capacitors equal brings the 1 MHz CMRR back to 84.6 dB. Below 10 kHz the
   CMRR is 97 dB in both views. The bump near 1 MHz in the schematic curve is where the common-mode gain has a
@@ -148,16 +149,16 @@ views: 0.214 V/µs. The settling time (5.2 µs) matches too.
   device with multiplier m counts as m independent units.
 * Results, typical corner, 200 runs per view:
   * schematic: mean 0.08 mV, sigma 1.59 mV
-  * RCX: mean 0.04 mV, sigma 1.62 mV
+  * RCX: mean 0.11 mV, sigma 1.70 mV
   * a sensitivity analysis predicts 1.67 mV
-  * so 3 sigma is about ±4.9 mV
+  * so 3 sigma is about ±5.1 mV
 * The input pair M11/M16 contributes 0.94 mV each and the PMOS sources M7/M8 0.67 mV each. These four devices set
   the offset. Longer M7/M8 (L = 3 to 4 µm) and a larger input pair would reduce it.
 * **Why earlier documents give 3.55 mV.** The PDK's `nfet_03v3` / `pfet_03v3` subcircuits draw one random
   mismatch value per instance and ignore m. A device drawn as m = 4 or m = 6 then mismatches as one device
   instead of as 4 or 6 independent units. That raises sigma by sqrt(m) for each device: with the contributions
   above, it gives exactly 3.55 mV. In the layout every unit is a separate transistor, which the RCX netlist
-  reproduces, so about 1.6 mV is the real figure. The xschem Monte Carlo bench shows the same: about 3.6 mV on
+  reproduces, so 1.6 to 1.7 mV is the real figure. The xschem Monte Carlo bench shows the same: about 3.6 mV on
   the schematic view and 1.6 to 1.7 mV on the RCX view (the value varies a little from run to run).
 
 ## 7. Reliability: SOA asserts, EM and IR
@@ -166,8 +167,8 @@ views: 0.214 V/µs. The settling time (5.2 µs) matches too.
 
 | Check | Condition | Result |
 |---|---|---|
-| SOA assert: max voltage between any two terminals of any device (limit 3.63 V, design manual 14.1) | 5 corners x VDD 3.0 / 3.3 / 3.6 V x -40 / 27 / 125 C, schematic and RCX | 3.600 V, 0 violations |
-| EM: current in each of the 414 extracted wire resistors vs a minimum-width metal1 wire (0.67 mA/um x 0.23 um at 125 C) and one via (0.18 mA) | RCX, ff, 3.6 V, 125 C | worst 11.8 uA: 7.6 % of the metal limit, 6.5 % of one via |
+| SOA assert: max voltage between any two terminals of any device (limit 3.63 V, design manual 14.1) | 5 corners x VDD 3.0 / 3.3 / 3.6 V x -40 / 27 / 125 C, schematic and RCX | 3.40 V, 0 violations |
+| EM: current in each of the 372 extracted wire resistors vs a minimum-width metal1 wire (0.67 mA/um x 0.23 um at 125 C) and one via (0.18 mA) | RCX, ff, 3.6 V, 125 C | worst 8.2 uA: 5.3 % of the metal limit, 4.5 % of one via |
 | IR drop from the pins | RCX, ff, 3.6 V, 125 C | VAPWR 0.33 mV, VGND 0.42 mV |
 | Output range in transient (0.5 V to 3.0 V step) | ff, 3.6 V, 125 C | within the rails |
 | Saturation, signal path (Vds - Vdsat) | all 45 PVT points | all saturated. Smallest margin: M3/M4 (current sinks), 15 mV at fs, 3.0 V, 125 C; at least 0.1 V for every other signal device |

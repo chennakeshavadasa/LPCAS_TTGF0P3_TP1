@@ -74,7 +74,7 @@ s = content("Overview", "The layout costs nothing in gain, bandwidth or offset")
 card(s, 0.5, 1.45, 2.9, 1.9, "79.8 dB", "A0, schematic 79.79 / RCX 79.78 dB", C.accent1);
 card(s, 3.6, 1.45, 2.9, 1.9, "381 kHz", "UGF, 381.2 / 380.9 kHz (50 pF load)", C.accent1);
 card(s, 6.7, 1.45, 2.9, 1.9, "89.1 deg", "phase margin in RCX (89.35 deg schematic)", C.accent1);
-card(s, 9.8, 1.45, 3.0, 1.9, "1.62 mV", "sigma(Vos) in RCX, 200-run mismatch MC (1.59 mV schematic)", C.accent2);
+card(s, 9.8, 1.45, 3.0, 1.9, "1.70 mV", "sigma(Vos) in RCX, 200-run mismatch MC (1.59 mV schematic)", C.accent2);
 s.addTable([
   [{ text: "Sign-off check", options: { bold: true, color: C.background1, fill: { color: C.text2 } } },
    { text: "Result", options: { bold: true, color: C.background1, fill: { color: C.text2 } } }],
@@ -84,7 +84,7 @@ s.addTable([
   ["Tiny Tapeout GitHub actions (gds, precheck, viewer, docs)", "pass"],
 ], { x: 0.5, y: 3.7, w: 12.3, colW: [8.3, 4.0], fontSize: 14, color: C.text1, border: { type: "solid", pt: 0.5, color: "D5DCE4" },
      rowH: 0.42, objectName: "signoff table" });
-s.addText("Only PSRR and CMRR above about 100 kHz move: 1 MHz PSRR 84.5 to 68.3 dB, CMRR 91.3 to 73.5 dB.",
+s.addText("Only PSRR and CMRR above about 100 kHz move: 1 MHz PSRR 84.5 to 68.6 dB, CMRR 91.3 to 73.7 dB.",
   { x: 0.5, y: 6.25, w: 12.3, h: 0.5, fontSize: 14, italic: true, color: C.text2, isTextBox: true });
 s.addNotes("All results at VDD 3.3 V, 2 Meg bias resistor, CL 50 pF, VICM 1.5 V, 27 C.");
 
@@ -136,7 +136,7 @@ s.addTable([
    { text: "Schematic", options: { bold: true, color: C.background1, fill: { color: C.text2 } } },
    { text: "RCX", options: { bold: true, color: C.background1, fill: { color: C.text2 } } }],
   ["A0 (dB)", "79.79", "79.78"], ["UGF (kHz)", "381.2", "380.9"], ["PM (deg)", "89.35", "89.06"],
-  ["IDD (uA)", "18.754", "18.752"], ["Swing (V)", "0.42 to 3.21", "0.42 to 3.21"], ["Offset at 1.5 V (mV)", "0.114", "0.114"],
+  ["IDD (uA)", "18.754", "18.752"], ["Swing (V)", "0.42 to 3.21", "0.42 to 3.21"], ["Offset at 1.5 V (mV)", "0.114", "0.111"],
   ["Settling to 10 mV (us)", "5.24", "5.23"],
 ], { x: 7.3, y: 1.4, w: 5.5, colW: [2.5, 1.5, 1.5], fontSize: 14, color: C.text1, border: { type: "solid", pt: 0.5, color: "D5DCE4" },
      objectName: "loop gain table" });
@@ -148,7 +148,7 @@ s = content("Schematic vs RCX", "PSRR and CMRR are the only metrics the parasiti
 img(s, "cmp_psrr_cmrr.png", 0.4, 1.2, 12.5, 4.0, "PSRR and CMRR plot");
 bullets(s, [
   "Identical up to about 100 kHz: PSRR 78.1 dB and CMRR 97.4 dB at 10 Hz in both views",
-  "At 1 MHz: PSRR 84.5 to 68.3 dB, CMRR 91.3 to 73.5 dB",
+  "At 1 MHz: PSRR 84.5 to 68.6 dB, CMRR 91.3 to 73.7 dB",
   "PSRR: the ripple currents of the two halves cancel less well because wiring loads ip_rhs_dr (31.2 fF) more than ip_lhs_dr (28.4 fF) and vbp_diode (27.7 fF); VDD coupling itself changes it by under 1 dB",
   "CMRR: left/right asymmetry of input and folding-node coupling; equalising the mirrored pairs gives 84.6 dB at 1 MHz",
 ], 0.5, 5.3, 12.3, 1.7, 14);
@@ -171,12 +171,26 @@ pres.addSection({ title: "Mismatch" });
 s = content("Mismatch", "Random offset: sigma 1.6 mV, from input pair and PMOS sources");
 img(s, "mc_offset.png", 0.4, 1.2, 12.5, 4.47, "Monte Carlo plot");
 bullets(s, [
-  "PDK Pelgrom model on every unit (A_VT 7.15 / 6.66 mV um, A_beta 0.70 / 0.28 % um), 200 runs, typical: sigma 1.59 mV schematic, 1.62 mV RCX",
+  "PDK Pelgrom model on every unit (A_VT 7.15 / 6.66 mV um, A_beta 0.70 / 0.28 % um), 200 runs, typical: sigma 1.59 mV schematic, 1.70 mV RCX",
   "Earlier 3.55 mV: the PDK subcircuit draws one random value per instance and ignores m, so an m = 4 or 6 device mismatches as one device. Recomputed that way: exactly 3.55 mV",
   "To reduce it further: longer M7/M8 (L = 3 to 4 um) and a larger input pair",
 ], 0.5, 5.7, 12.3, 1.35, 13);
 
-// ------------------------------------------------------------------ 11 testbenches
+// ------------------------------------------------------------------ 11 reliability
+pres.addSection({ title: "Reliability" });
+s = content("Reliability", "SOA, EM and IR checks pass with wide margin");
+card(s, 0.5, 1.45, 3.0, 1.9, "3.40 V", "max voltage across any device, limit 3.63 V, 45 PVT points x 2 views", C.accent1);
+card(s, 3.7, 1.45, 3.0, 1.9, "5.3 %", "worst wire current 8.2 uA vs min-width metal1 EM limit (4.5 % of one via)", C.accent2);
+card(s, 6.9, 1.45, 3.0, 1.9, "0.42 mV", "worst IR drop (VGND); VAPWR 0.33 mV; ff, 3.6 V, 125 C", C.accent1);
+card(s, 10.1, 1.45, 2.7, 1.9, "0", "SOA violations, schematic and RCX", C.accent2);
+bullets(s, [
+  "SOA asserts: every device, 5 corners x VDD 3.0 / 3.3 / 3.6 V x -40 / 27 / 125 C, operating point and a 0.5 to 3.0 V step at 3.6 V; output stays inside the rails",
+  "EM: current through each of the 372 extracted wire resistors (RCX, ff, 3.6 V, 125 C) compared with 0.67 mA/um at 125 C (design manual 14.3) and 0.18 mA per via",
+  "Saturation: every signal device saturated at all 45 points; smallest margin 15 mV for the M3/M4 sinks at fs, 3.0 V, 125 C. M15/M17/M19/M20 are the stacked bias devices and sit in triode by design",
+  "Row-end fill dummies have gate, drain, source and body on their rail (Vgs = 0): no device sees VDD across its gate oxide",
+], 0.5, 3.65, 12.3, 3.3, 15);
+
+// ------------------------------------------------------------------ 12 testbenches
 pres.addSection({ title: "Reproduce" });
 s = content("Reproduce", "Every result reruns in xschem, schematic or RCX view");
 img(s, "xschem/tb_ota_stb_rcx.png", 0.4, 1.2, 12.5, 3.1, "STB testbench screenshot");
@@ -192,7 +206,7 @@ s.addTable([
 s.addText("Needs xschem, ngspice 42 or later and an open_pdks gf180mcuD install (PDK_ROOT). Full write-up: docs/post_layout_verification.md",
   { x: 0.5, y: 6.55, w: 12.3, h: 0.45, fontSize: 13, italic: true, color: C.accent5, isTextBox: true });
 
-// ------------------------------------------------------------------ 12 close
+// ------------------------------------------------------------------ 13 close
 s = pres.addSlide({ masterName: "DARK", sectionTitle: "Reproduce" });
 s.addText("Layout is sign-off clean and matches the schematic", { placeholder: "title" });
 s.addText("Next, if wanted: shield the folding nodes for high-frequency PSRR and CMRR; lengthen M7/M8 to cut the offset below 1 mV",

@@ -6,8 +6,8 @@
   "I_VIA_A": 0.00018
  },
  "soa_sch": {
-  "max_terminal_V": 3.600000000000001,
-  "where": "m.x1.mmcp3 at typical 3.6 V -40 C",
+  "max_terminal_V": 3.4009039999999997,
+  "where": "m.x1.mm16 at sf 3.6 V -40 C",
   "violations": []
  },
  "sat_sch": {
@@ -93,204 +93,204 @@
   }
  },
  "soa_rcx": {
-  "max_terminal_V": 3.59944305626,
-  "where": "m.x1.xt.m61 at ss 3.6 V -40 C",
+  "max_terminal_V": 3.4002860000000004,
+  "where": "m.x1.xt.m78 at sf 3.6 V -40 C",
   "violations": []
  },
  "sat_rcx": {
-  "m65": {
-   "min_margin_V": -0.334023,
+  "m8": {
+   "min_margin_V": -0.33402299999999996,
    "where": "fs 3.6 V 125 C"
   },
-  "m53": {
-   "min_margin_V": -0.32011,
+  "m79": {
+   "min_margin_V": -0.32011100000000003,
    "where": "fs 3.6 V 125 C"
   },
-  "m40": {
-   "min_margin_V": -0.2816652,
+  "m42": {
+   "min_margin_V": -0.2816651,
    "where": "sf 3.6 V 125 C"
   },
-  "m55": {
-   "min_margin_V": -0.20116659999999997,
+  "m56": {
+   "min_margin_V": -0.2011675,
    "where": "sf 3.6 V 125 C"
   },
-  "m17": {
-   "min_margin_V": 0.01546800000000001,
+  "m84": {
+   "min_margin_V": 0.01546900000000001,
    "where": "fs 3.0 V 125 C"
   },
-  "m10": {
+  "m77": {
    "min_margin_V": 0.01677400000000001,
    "where": "fs 3.0 V 125 C"
   },
-  "m42": {
-   "min_margin_V": 0.1015753,
-   "where": "sf 3.0 V -40 C"
-  },
-  "m31": {
-   "min_margin_V": 0.1015753,
-   "where": "sf 3.0 V -40 C"
-  },
-  "m11": {
-   "min_margin_V": 0.1015753,
-   "where": "sf 3.0 V -40 C"
-  },
-  "m3": {
+  "m44": {
    "min_margin_V": 0.10157599999999999,
    "where": "sf 3.0 V -40 C"
   },
-  "m37": {
+  "m71": {
    "min_margin_V": 0.10157609999999999,
    "where": "sf 3.0 V -40 C"
   },
-  "m71": {
+  "m28": {
    "min_margin_V": 0.10157619999999999,
    "where": "sf 3.0 V -40 C"
   },
-  "m57": {
-   "min_margin_V": 0.10987409999999999,
+  "m20": {
+   "min_margin_V": 0.10157619999999999,
    "where": "sf 3.0 V -40 C"
   },
-  "m28": {
-   "min_margin_V": 0.10987409999999999,
+  "m37": {
+   "min_margin_V": 0.1015763,
    "where": "sf 3.0 V -40 C"
   },
-  "m79": {
-   "min_margin_V": 0.10987419999999999,
+  "m9": {
+   "min_margin_V": 0.1015763,
    "where": "sf 3.0 V -40 C"
   },
-  "m58": {
-   "min_margin_V": 0.1098743,
-   "where": "sf 3.0 V -40 C"
-  },
-  "m24": {
-   "min_margin_V": 0.1098743,
-   "where": "sf 3.0 V -40 C"
-  },
-  "m48": {
+  "m80": {
    "min_margin_V": 0.10987499999999999,
    "where": "sf 3.0 V -40 C"
   },
-  "m66": {
-   "min_margin_V": 0.230147,
-   "where": "ff 3.6 V 125 C"
+  "m67": {
+   "min_margin_V": 0.10987509999999999,
+   "where": "sf 3.0 V -40 C"
   },
-  "m0": {
-   "min_margin_V": 0.230147,
-   "where": "ff 3.6 V 125 C"
+  "m63": {
+   "min_margin_V": 0.10987509999999999,
+   "where": "sf 3.0 V -40 C"
   },
-  "m8": {
-   "min_margin_V": 0.36050499999999996,
-   "where": "ss 3.6 V -40 C"
+  "m6": {
+   "min_margin_V": 0.10987509999999999,
+   "where": "sf 3.0 V -40 C"
   },
-  "m4": {
-   "min_margin_V": 0.36050499999999996,
-   "where": "ss 3.6 V -40 C"
+  "m48": {
+   "min_margin_V": 0.1098753,
+   "where": "sf 3.0 V -40 C"
   },
-  "m81": {
-   "min_margin_V": 0.360506,
-   "where": "ss 3.6 V -40 C"
-  },
-  "m38": {
-   "min_margin_V": 0.360506,
-   "where": "ss 3.6 V -40 C"
+  "m21": {
+   "min_margin_V": 0.1098753,
+   "where": "sf 3.0 V -40 C"
   },
   "m34": {
-   "min_margin_V": 0.360506,
-   "where": "ss 3.6 V -40 C"
+   "min_margin_V": 0.23014600000000002,
+   "where": "ff 3.6 V 125 C"
   },
-  "m32": {
-   "min_margin_V": 0.360506,
-   "where": "ss 3.6 V -40 C"
+  "m2": {
+   "min_margin_V": 0.23014600000000002,
+   "where": "ff 3.6 V 125 C"
   },
-  "m26": {
-   "min_margin_V": 0.360506,
-   "where": "ss 3.6 V -40 C"
-  },
-  "m15": {
-   "min_margin_V": 0.360506,
-   "where": "ss 3.6 V -40 C"
-  },
-  "m9": {
-   "min_margin_V": 0.360506,
-   "where": "ss 3.6 V -40 C"
-  },
-  "m7": {
-   "min_margin_V": 0.360506,
+  "m75": {
+   "min_margin_V": 0.36050799999999994,
    "where": "ss 3.6 V -40 C"
   },
   "m16": {
+   "min_margin_V": 0.36050799999999994,
+   "where": "ss 3.6 V -40 C"
+  },
+  "m85": {
+   "min_margin_V": 0.360508,
+   "where": "ss 3.6 V -40 C"
+  },
+  "m82": {
+   "min_margin_V": 0.36050899999999997,
+   "where": "ss 3.6 V -40 C"
+  },
+  "m76": {
+   "min_margin_V": 0.36050899999999997,
+   "where": "ss 3.6 V -40 C"
+  },
+  "m74": {
+   "min_margin_V": 0.36050899999999997,
+   "where": "ss 3.6 V -40 C"
+  },
+  "m66": {
+   "min_margin_V": 0.36050899999999997,
+   "where": "ss 3.6 V -40 C"
+  },
+  "m59": {
+   "min_margin_V": 0.36050899999999997,
+   "where": "ss 3.6 V -40 C"
+  },
+  "m41": {
+   "min_margin_V": 0.36050899999999997,
+   "where": "ss 3.6 V -40 C"
+  },
+  "m14": {
+   "min_margin_V": 0.36050899999999997,
+   "where": "ss 3.6 V -40 C"
+  },
+  "m83": {
    "min_margin_V": 0.43195000000000006,
    "where": "ff 3.0 V 125 C"
   },
-  "m36": {
+  "m39": {
    "min_margin_V": 0.453047,
    "where": "ff 3.0 V 125 C"
   },
-  "m74": {
-   "min_margin_V": 0.45678100000000005,
+  "m19": {
+   "min_margin_V": 0.45678099999999994,
    "where": "ff 3.0 V 125 C"
   },
-  "m85": {
+  "m68": {
    "min_margin_V": 1.096437,
    "where": "fs 3.0 V 125 C"
   },
-  "m46": {
+  "m29": {
    "min_margin_V": 1.096437,
    "where": "fs 3.0 V 125 C"
   },
-  "m70": {
-   "min_margin_V": 1.158084,
+  "m32": {
+   "min_margin_V": 1.158094,
    "where": "sf 3.6 V 125 C"
   },
-  "m51": {
-   "min_margin_V": 1.158084,
+  "m12": {
+   "min_margin_V": 1.158094,
    "where": "sf 3.6 V 125 C"
   },
-  "m18": {
+  "m57": {
    "min_margin_V": 1.60203,
    "where": "ss 3.0 V 125 C"
   },
-  "m14": {
+  "m86": {
    "min_margin_V": 1.672989,
    "where": "ss 3.0 V -40 C"
   },
-  "m80": {
-   "min_margin_V": 1.7636135,
-   "where": "ss 3.0 V -40 C"
-  },
-  "m63": {
-   "min_margin_V": 1.7636135,
-   "where": "ss 3.0 V -40 C"
-  },
-  "m77": {
-   "min_margin_V": 1.8375544,
-   "where": "ff 3.0 V 125 C"
-  },
-  "m59": {
-   "min_margin_V": 1.8375544,
-   "where": "ff 3.0 V 125 C"
-  },
   "m43": {
+   "min_margin_V": 1.7636135,
+   "where": "ss 3.0 V -40 C"
+  },
+  "m18": {
+   "min_margin_V": 1.7636135,
+   "where": "ss 3.0 V -40 C"
+  },
+  "m38": {
    "min_margin_V": 1.8375544,
-   "where": "ff 3.0 V 125 C"
-  },
-  "m20": {
-   "min_margin_V": 1.8375544,
-   "where": "ff 3.0 V 125 C"
-  },
-  "m86": {
-   "min_margin_V": 1.8505097,
-   "where": "ff 3.0 V 125 C"
-  },
-  "m67": {
-   "min_margin_V": 1.8505097,
    "where": "ff 3.0 V 125 C"
   },
   "m27": {
+   "min_margin_V": 1.8375544,
+   "where": "ff 3.0 V 125 C"
+  },
+  "m22": {
+   "min_margin_V": 1.8375544,
+   "where": "ff 3.0 V 125 C"
+  },
+  "m3": {
+   "min_margin_V": 1.8375544,
+   "where": "ff 3.0 V 125 C"
+  },
+  "m78": {
    "min_margin_V": 1.8505097,
    "where": "ff 3.0 V 125 C"
   },
-  "m6": {
+  "m52": {
+   "min_margin_V": 1.8505097,
+   "where": "ff 3.0 V 125 C"
+  },
+  "m30": {
+   "min_margin_V": 1.8505097,
+   "where": "ff 3.0 V 125 C"
+  },
+  "m11": {
    "min_margin_V": 1.8505097,
    "where": "ff 3.0 V 125 C"
   }
@@ -301,20 +301,20 @@
  },
  "tran_rcx": {
   "vout_max": 2.99999,
-  "vout_min": 0.500508
+  "vout_min": 0.5005079
  },
  "em": {
-  "resistors_checked": 414,
-  "worst_current_A": 1.1773053339911319e-05,
-  "where": "R177 VGND.n30 - VGND.n29 (3.26 ohm)",
-  "ratio_to_min_width_m1_limit": 0.07639878870805528,
-  "ratio_to_via_limit": 0.0654058518883962
+  "resistors_checked": 372,
+  "worst_current_A": 8.18042728004125e-06,
+  "where": "R136 VGND.n24 - VGND.n21 (9.48 ohm)",
+  "ratio_to_min_width_m1_limit": 0.05308518676211064,
+  "ratio_to_via_limit": 0.045446818222451384
  },
  "ir": {
   "max_drop_V": {
    "VAPWR": 0.000332000000000221,
-   "VGND": 0.0004227757
+   "VGND": 0.0004179205
   },
-  "idd_A": 2.243376e-05
+  "idd_A": 2.24338e-05
  }
 }
