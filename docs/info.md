@@ -146,6 +146,10 @@ same orientation (single gate, source left, drain right).
   and body on their own rail (Vgs = 0), so no gate oxide sees the supply.
 - Guard rings: p-tap around the NMOS rows, n-tap around the PMOS rows.
 - Power runs on metal3 buses over the rings, strapped to the tile's metal4 stripes.
+- The free area above the core carries the lab, institute and author names in metal4 (DRC clean, floating, more
+  than 8 um from the circuit).
+
+![Tile artwork](figures/datasheet/layout_art.png)
 - The layout is produced by a script (`layout_gen/`), which also runs DRC and LVS.
 
 <br clear="right">
@@ -317,7 +321,7 @@ The OTA can be the active element of many analog circuits:
 
 # Authors
 
-- Nithin P
+- Nithin Purushothama
 - Pranay Patil
 - LPCAS Group, IIT Gandhinagar
 

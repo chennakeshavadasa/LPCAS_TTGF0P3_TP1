@@ -42,7 +42,7 @@ python3 sync_schematic.py $B/ref_gen.spice                  # put them into the 
 python3 mkref.py $CORE $B/ref.spice                         # LVS reference = schematic netlist
 python3 mkref_top.py $B/ref.spice $B/ref_top.spice
 ./run_lvs.sh $B top_lvs.spice ref_top.spice $TOP | grep "Final result"
-D=${KLAYOUT_DRC:-/tmp/claude-0/s/734487485359/scratchpad/fd_pr/rules/klayout/drc}
+D=${KLAYOUT_DRC:-$PDK_ROOT/gf180mcuD/libs.tech/klayout/drc}   # gf180mcu.drc deck
 (cd $B && klayout -b -r $D/gf180mcu.drc -rd input=$TOP.gds -rd topcell=$TOP -rd report=kl_drc.lyrdb \
   -rd metal_top=11K -rd metal_level=5LM -rd run_mode=deep -rd thr=4 -rd feol=true -rd beol=true \
   -rd offgrid=true > kl_drc.log 2>&1)

@@ -23,7 +23,9 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-MOD = sys.argv[1] if len(sys.argv) > 1 else "/tmp/claude-0/s/734487485359/scratchpad/fd_pr/models/ngspice"
+# gf180mcu_fd_pr ngspice models (sm141064.ngspice, design.ngspice): argument, $GF180_MODELS, or the open_pdks copy
+MOD = (sys.argv[1] if len(sys.argv) > 1 else os.environ.get("GF180_MODELS")
+       or os.path.join(os.environ.get("PDK_ROOT", "/usr/local/share/pdk"), "gf180mcuD", "libs.tech", "ngspice"))
 WD = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "..", "build", "sim")
 SCH = os.path.join(ROOT, "SCH/XSCHEM_SCH/SPICE_SCH/TTGF0P3_LPCAS_FC_OTA.spice")
 RCX = os.path.join(ROOT, "layout_gen/build/pex/tt_um_rcx.spice")

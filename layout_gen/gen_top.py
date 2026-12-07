@@ -6,6 +6,8 @@
   ordered so that no metal4 route crosses another.
 * VAPWR reaches the core on a metal3 strap, VGND on a metal3 / metal4 strap, both from the power stripes
   of the tile (VGND x = 4 um, VAPWR x = 18 um, VDPWR x = 32 um, 10 um wide, metal4).
+* Artwork (art.py): lab, institute and author names, an op-amp logo and a frame in floating metal4, in the free
+  area above the core and the power straps (x 56 to 322 um, y 166 to 318 um).
 """
 import json
 import os
@@ -13,6 +15,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from lay180 import Layout, sn
+from art import artwork
 
 TOP = "tt_um_LPCAS_TTGF0P3_TP1"
 CORE = "tt_um_LPCAS_TTGF0P3_TP1_ota_core"
@@ -61,6 +64,12 @@ t.via_array("via3", X_M3M4 - 1000, Y_GND - PW // 2, X_M3M4 + 1000, Y_GND + PW //
 t.via_array("via3", 4000 + 1000, Y_GND - PW // 2, 4000 + SW - 1000, Y_GND + PW // 2)
 t.hwire("metal3", 18000, max(xa) + 600, Y_PWR, PW)
 t.via_array("via3", 18000 + 1000, Y_PWR - PW // 2, 18000 + SW - 1000, Y_PWR + PW // 2)
+
+# ------------------------------------------------------------------------------------ artwork
+ART_BOX = (56000, 166000, 322000, 318000)
+assert ART_BOX[1] > Y_PWR + PW // 2 + 5000, "artwork too close to the power straps"
+for r in artwork(*ART_BOX):
+    t.rect("metal4", *r)
 
 # ------------------------------------------------------------------------------------ tcl
 lines = [
