@@ -25,22 +25,21 @@ GEOM = ('ad="\'int((nf+1)/2) * W/nf * 0.18u\'"\npd="\'2*int((nf+1)/2) * (W/nf + 
 
 
 def sch_block():
+    """one row: each device with D, S and B tied by a short wire (one label) and the gate labelled on the left"""
     out = [f"T {{{TAG}: layout dummies (all terminals on the rail) and VAPWR-VGND decoupling capacitors}} "
            "100 120 0 0 0.4 0.4 {}"]
-    x, y = 140, 260
+    x, y = 160, 260
     for k, (name, d, g, s, b, model, L, W, m) in enumerate(devs):
-        xi = x + k * 140
+        xi = x + k * 230
         out.append(f"C {{symbols/{model}.sym}} {xi} {y} 0 0 {{name={name}\nL={L}\nW={W}\nnf=1\nm={m}\n{GEOM}\n"
                    f"model={model}\nspiceprefix=X\n}}")
-        # pins: D (20,-30) / S (20,30) for nfet, swapped for pfet; G (-20,0); B (20,0)
-        dn, sn_ = (d, s)
-        dpos, spos = ((20, -30), (20, 30)) if model.startswith("n") else ((20, 30), (20, -30))
-        for pin, net, (dx, dy), rot in (("d", dn, dpos, 0), ("s", sn_, spos, 0), ("g", g, (-20, 0), 2),
-                                         ("b", b, (20, 0), 0)):
-            ex = xi + dx + (30 if rot == 0 else -30)
-            out.append(f"N {xi + dx} {y + dy} {ex} {y + dy} {{lab={net}}}")
-            out.append(f"C {{lab_pin.sym}} {ex} {y + dy} {rot} {0 if rot == 0 else 0} "
-                       f"{{name=l_{name}_{pin} sig_type=std_logic lab={net}}}")
+        # pins: D / S at (20, -30) / (20, 30) (swapped for pfet), B at (20, 0), G at (-20, 0); d = s = b here
+        for dy in (-30, 0, 30):
+            out.append(f"N {xi + 20} {y + dy} {xi + 50} {y + dy} {{lab={d}}}")
+        out.append(f"N {xi + 50} {y - 30} {xi + 50} {y + 60} {{lab={d}}}")
+        out.append(f"C {{lab_pin.sym}} {xi + 50} {y + 60} 2 0 {{name=l_{name}_dsb sig_type=std_logic lab={d}}}")
+        out.append(f"N {xi - 20} {y} {xi - 50} {y} {{lab={g}}}")
+        out.append(f"C {{lab_pin.sym}} {xi - 50} {y} 0 0 {{name=l_{name}_g sig_type=std_logic lab={g}}}")
     return out
 
 

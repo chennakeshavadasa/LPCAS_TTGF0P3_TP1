@@ -641,7 +641,7 @@ model=nfet_03v3
 spiceprefix=X
 }
 T {LAYOUT_DUMMIES_AND_DECAPS: layout dummies (all terminals on the rail) and VAPWR-VGND decoupling capacitors} 100 120 0 0 0.4 0.4 {}
-C {symbols/nfet_03v3.sym} 140 260 0 0 {name=MDN0
+C {symbols/nfet_03v3.sym} 160 260 0 0 {name=MDN0
 L=1u
 W=1u
 nf=1
@@ -655,15 +655,14 @@ sa=0 sb=0 sd=0
 model=nfet_03v3
 spiceprefix=X
 }
-N 160 230 190 230 {lab=VGND}
-C {lab_pin.sym} 190 230 0 0 {name=l_MDN0_d sig_type=std_logic lab=VGND}
-N 160 290 190 290 {lab=VGND}
-C {lab_pin.sym} 190 290 0 0 {name=l_MDN0_s sig_type=std_logic lab=VGND}
-N 120 260 90 260 {lab=VGND}
-C {lab_pin.sym} 90 260 2 0 {name=l_MDN0_g sig_type=std_logic lab=VGND}
-N 160 260 190 260 {lab=VGND}
-C {lab_pin.sym} 190 260 0 0 {name=l_MDN0_b sig_type=std_logic lab=VGND}
-C {symbols/nfet_03v3.sym} 280 260 0 0 {name=MDN1
+N 180 230 210 230 {lab=VGND}
+N 180 260 210 260 {lab=VGND}
+N 180 290 210 290 {lab=VGND}
+N 210 230 210 320 {lab=VGND}
+C {lab_pin.sym} 210 320 2 0 {name=l_MDN0_dsb sig_type=std_logic lab=VGND}
+N 140 260 110 260 {lab=VGND}
+C {lab_pin.sym} 110 260 0 0 {name=l_MDN0_g sig_type=std_logic lab=VGND}
+C {symbols/nfet_03v3.sym} 390 260 0 0 {name=MDN1
 L=1u
 W=2u
 nf=1
@@ -677,15 +676,14 @@ sa=0 sb=0 sd=0
 model=nfet_03v3
 spiceprefix=X
 }
-N 300 230 330 230 {lab=VGND}
-C {lab_pin.sym} 330 230 0 0 {name=l_MDN1_d sig_type=std_logic lab=VGND}
-N 300 290 330 290 {lab=VGND}
-C {lab_pin.sym} 330 290 0 0 {name=l_MDN1_s sig_type=std_logic lab=VGND}
-N 260 260 230 260 {lab=VGND}
-C {lab_pin.sym} 230 260 2 0 {name=l_MDN1_g sig_type=std_logic lab=VGND}
-N 300 260 330 260 {lab=VGND}
-C {lab_pin.sym} 330 260 0 0 {name=l_MDN1_b sig_type=std_logic lab=VGND}
-C {symbols/nfet_03v3.sym} 420 260 0 0 {name=MDN2
+N 410 230 440 230 {lab=VGND}
+N 410 260 440 260 {lab=VGND}
+N 410 290 440 290 {lab=VGND}
+N 440 230 440 320 {lab=VGND}
+C {lab_pin.sym} 440 320 2 0 {name=l_MDN1_dsb sig_type=std_logic lab=VGND}
+N 370 260 340 260 {lab=VGND}
+C {lab_pin.sym} 340 260 0 0 {name=l_MDN1_g sig_type=std_logic lab=VGND}
+C {symbols/nfet_03v3.sym} 620 260 0 0 {name=MDN2
 L=3u
 W=2u
 nf=1
@@ -699,15 +697,14 @@ sa=0 sb=0 sd=0
 model=nfet_03v3
 spiceprefix=X
 }
-N 440 230 470 230 {lab=VGND}
-C {lab_pin.sym} 470 230 0 0 {name=l_MDN2_d sig_type=std_logic lab=VGND}
-N 440 290 470 290 {lab=VGND}
-C {lab_pin.sym} 470 290 0 0 {name=l_MDN2_s sig_type=std_logic lab=VGND}
-N 400 260 370 260 {lab=VGND}
-C {lab_pin.sym} 370 260 2 0 {name=l_MDN2_g sig_type=std_logic lab=VGND}
-N 440 260 470 260 {lab=VGND}
-C {lab_pin.sym} 470 260 0 0 {name=l_MDN2_b sig_type=std_logic lab=VGND}
-C {symbols/nfet_03v3.sym} 560 260 0 0 {name=MDN3
+N 640 230 670 230 {lab=VGND}
+N 640 260 670 260 {lab=VGND}
+N 640 290 670 290 {lab=VGND}
+N 670 230 670 320 {lab=VGND}
+C {lab_pin.sym} 670 320 2 0 {name=l_MDN2_dsb sig_type=std_logic lab=VGND}
+N 600 260 570 260 {lab=VGND}
+C {lab_pin.sym} 570 260 0 0 {name=l_MDN2_g sig_type=std_logic lab=VGND}
+C {symbols/nfet_03v3.sym} 850 260 0 0 {name=MDN3
 L=1u
 W=8.5u
 nf=1
@@ -721,15 +718,14 @@ sa=0 sb=0 sd=0
 model=nfet_03v3
 spiceprefix=X
 }
-N 580 230 610 230 {lab=VGND}
-C {lab_pin.sym} 610 230 0 0 {name=l_MDN3_d sig_type=std_logic lab=VGND}
-N 580 290 610 290 {lab=VGND}
-C {lab_pin.sym} 610 290 0 0 {name=l_MDN3_s sig_type=std_logic lab=VGND}
-N 540 260 510 260 {lab=VGND}
-C {lab_pin.sym} 510 260 2 0 {name=l_MDN3_g sig_type=std_logic lab=VGND}
-N 580 260 610 260 {lab=VGND}
-C {lab_pin.sym} 610 260 0 0 {name=l_MDN3_b sig_type=std_logic lab=VGND}
-C {symbols/pfet_03v3.sym} 700 260 0 0 {name=MDP4
+N 870 230 900 230 {lab=VGND}
+N 870 260 900 260 {lab=VGND}
+N 870 290 900 290 {lab=VGND}
+N 900 230 900 320 {lab=VGND}
+C {lab_pin.sym} 900 320 2 0 {name=l_MDN3_dsb sig_type=std_logic lab=VGND}
+N 830 260 800 260 {lab=VGND}
+C {lab_pin.sym} 800 260 0 0 {name=l_MDN3_g sig_type=std_logic lab=VGND}
+C {symbols/pfet_03v3.sym} 1080 260 0 0 {name=MDP4
 L=0.3u
 W=0.3u
 nf=1
@@ -743,15 +739,14 @@ sa=0 sb=0 sd=0
 model=pfet_03v3
 spiceprefix=X
 }
-N 720 290 750 290 {lab=VAPWR}
-C {lab_pin.sym} 750 290 0 0 {name=l_MDP4_d sig_type=std_logic lab=VAPWR}
-N 720 230 750 230 {lab=VAPWR}
-C {lab_pin.sym} 750 230 0 0 {name=l_MDP4_s sig_type=std_logic lab=VAPWR}
-N 680 260 650 260 {lab=VAPWR}
-C {lab_pin.sym} 650 260 2 0 {name=l_MDP4_g sig_type=std_logic lab=VAPWR}
-N 720 260 750 260 {lab=VAPWR}
-C {lab_pin.sym} 750 260 0 0 {name=l_MDP4_b sig_type=std_logic lab=VAPWR}
-C {symbols/pfet_03v3.sym} 840 260 0 0 {name=MDP5
+N 1100 230 1130 230 {lab=VAPWR}
+N 1100 260 1130 260 {lab=VAPWR}
+N 1100 290 1130 290 {lab=VAPWR}
+N 1130 230 1130 320 {lab=VAPWR}
+C {lab_pin.sym} 1130 320 2 0 {name=l_MDP4_dsb sig_type=std_logic lab=VAPWR}
+N 1060 260 1030 260 {lab=VAPWR}
+C {lab_pin.sym} 1030 260 0 0 {name=l_MDP4_g sig_type=std_logic lab=VAPWR}
+C {symbols/pfet_03v3.sym} 1310 260 0 0 {name=MDP5
 L=0.3u
 W=1.5u
 nf=1
@@ -765,15 +760,14 @@ sa=0 sb=0 sd=0
 model=pfet_03v3
 spiceprefix=X
 }
-N 860 290 890 290 {lab=VAPWR}
-C {lab_pin.sym} 890 290 0 0 {name=l_MDP5_d sig_type=std_logic lab=VAPWR}
-N 860 230 890 230 {lab=VAPWR}
-C {lab_pin.sym} 890 230 0 0 {name=l_MDP5_s sig_type=std_logic lab=VAPWR}
-N 820 260 790 260 {lab=VAPWR}
-C {lab_pin.sym} 790 260 2 0 {name=l_MDP5_g sig_type=std_logic lab=VAPWR}
-N 860 260 890 260 {lab=VAPWR}
-C {lab_pin.sym} 890 260 0 0 {name=l_MDP5_b sig_type=std_logic lab=VAPWR}
-C {symbols/pfet_03v3.sym} 980 260 0 0 {name=MDP6
+N 1330 230 1360 230 {lab=VAPWR}
+N 1330 260 1360 260 {lab=VAPWR}
+N 1330 290 1360 290 {lab=VAPWR}
+N 1360 230 1360 320 {lab=VAPWR}
+C {lab_pin.sym} 1360 320 2 0 {name=l_MDP5_dsb sig_type=std_logic lab=VAPWR}
+N 1290 260 1260 260 {lab=VAPWR}
+C {lab_pin.sym} 1260 260 0 0 {name=l_MDP5_g sig_type=std_logic lab=VAPWR}
+C {symbols/pfet_03v3.sym} 1540 260 0 0 {name=MDP6
 L=1u
 W=8u
 nf=1
@@ -787,15 +781,14 @@ sa=0 sb=0 sd=0
 model=pfet_03v3
 spiceprefix=X
 }
-N 1000 290 1030 290 {lab=VAPWR}
-C {lab_pin.sym} 1030 290 0 0 {name=l_MDP6_d sig_type=std_logic lab=VAPWR}
-N 1000 230 1030 230 {lab=VAPWR}
-C {lab_pin.sym} 1030 230 0 0 {name=l_MDP6_s sig_type=std_logic lab=VAPWR}
-N 960 260 930 260 {lab=VAPWR}
-C {lab_pin.sym} 930 260 2 0 {name=l_MDP6_g sig_type=std_logic lab=VAPWR}
-N 1000 260 1030 260 {lab=VAPWR}
-C {lab_pin.sym} 1030 260 0 0 {name=l_MDP6_b sig_type=std_logic lab=VAPWR}
-C {symbols/nfet_03v3.sym} 1120 260 0 0 {name=MCN0
+N 1560 230 1590 230 {lab=VAPWR}
+N 1560 260 1590 260 {lab=VAPWR}
+N 1560 290 1590 290 {lab=VAPWR}
+N 1590 230 1590 320 {lab=VAPWR}
+C {lab_pin.sym} 1590 320 2 0 {name=l_MDP6_dsb sig_type=std_logic lab=VAPWR}
+N 1520 260 1490 260 {lab=VAPWR}
+C {lab_pin.sym} 1490 260 0 0 {name=l_MDP6_g sig_type=std_logic lab=VAPWR}
+C {symbols/nfet_03v3.sym} 1770 260 0 0 {name=MCN0
 L=8u
 W=1u
 nf=1
@@ -809,15 +802,14 @@ sa=0 sb=0 sd=0
 model=nfet_03v3
 spiceprefix=X
 }
-N 1140 230 1170 230 {lab=VGND}
-C {lab_pin.sym} 1170 230 0 0 {name=l_MCN0_d sig_type=std_logic lab=VGND}
-N 1140 290 1170 290 {lab=VGND}
-C {lab_pin.sym} 1170 290 0 0 {name=l_MCN0_s sig_type=std_logic lab=VGND}
-N 1100 260 1070 260 {lab=VAPWR}
-C {lab_pin.sym} 1070 260 2 0 {name=l_MCN0_g sig_type=std_logic lab=VAPWR}
-N 1140 260 1170 260 {lab=VGND}
-C {lab_pin.sym} 1170 260 0 0 {name=l_MCN0_b sig_type=std_logic lab=VGND}
-C {symbols/nfet_03v3.sym} 1260 260 0 0 {name=MCN1
+N 1790 230 1820 230 {lab=VGND}
+N 1790 260 1820 260 {lab=VGND}
+N 1790 290 1820 290 {lab=VGND}
+N 1820 230 1820 320 {lab=VGND}
+C {lab_pin.sym} 1820 320 2 0 {name=l_MCN0_dsb sig_type=std_logic lab=VGND}
+N 1750 260 1720 260 {lab=VAPWR}
+C {lab_pin.sym} 1720 260 0 0 {name=l_MCN0_g sig_type=std_logic lab=VAPWR}
+C {symbols/nfet_03v3.sym} 2000 260 0 0 {name=MCN1
 L=6.89u
 W=2u
 nf=1
@@ -831,15 +823,14 @@ sa=0 sb=0 sd=0
 model=nfet_03v3
 spiceprefix=X
 }
-N 1280 230 1310 230 {lab=VGND}
-C {lab_pin.sym} 1310 230 0 0 {name=l_MCN1_d sig_type=std_logic lab=VGND}
-N 1280 290 1310 290 {lab=VGND}
-C {lab_pin.sym} 1310 290 0 0 {name=l_MCN1_s sig_type=std_logic lab=VGND}
-N 1240 260 1210 260 {lab=VAPWR}
-C {lab_pin.sym} 1210 260 2 0 {name=l_MCN1_g sig_type=std_logic lab=VAPWR}
-N 1280 260 1310 260 {lab=VGND}
-C {lab_pin.sym} 1310 260 0 0 {name=l_MCN1_b sig_type=std_logic lab=VGND}
-C {symbols/nfet_03v3.sym} 1400 260 0 0 {name=MCN2
+N 2020 230 2050 230 {lab=VGND}
+N 2020 260 2050 260 {lab=VGND}
+N 2020 290 2050 290 {lab=VGND}
+N 2050 230 2050 320 {lab=VGND}
+C {lab_pin.sym} 2050 320 2 0 {name=l_MCN1_dsb sig_type=std_logic lab=VGND}
+N 1980 260 1950 260 {lab=VAPWR}
+C {lab_pin.sym} 1950 260 0 0 {name=l_MCN1_g sig_type=std_logic lab=VAPWR}
+C {symbols/nfet_03v3.sym} 2230 260 0 0 {name=MCN2
 L=6.89u
 W=8.5u
 nf=1
@@ -853,15 +844,14 @@ sa=0 sb=0 sd=0
 model=nfet_03v3
 spiceprefix=X
 }
-N 1420 230 1450 230 {lab=VGND}
-C {lab_pin.sym} 1450 230 0 0 {name=l_MCN2_d sig_type=std_logic lab=VGND}
-N 1420 290 1450 290 {lab=VGND}
-C {lab_pin.sym} 1450 290 0 0 {name=l_MCN2_s sig_type=std_logic lab=VGND}
-N 1380 260 1350 260 {lab=VAPWR}
-C {lab_pin.sym} 1350 260 2 0 {name=l_MCN2_g sig_type=std_logic lab=VAPWR}
-N 1420 260 1450 260 {lab=VGND}
-C {lab_pin.sym} 1450 260 0 0 {name=l_MCN2_b sig_type=std_logic lab=VGND}
-C {symbols/pfet_03v3.sym} 1540 260 0 0 {name=MCP3
+N 2250 230 2280 230 {lab=VGND}
+N 2250 260 2280 260 {lab=VGND}
+N 2250 290 2280 290 {lab=VGND}
+N 2280 230 2280 320 {lab=VGND}
+C {lab_pin.sym} 2280 320 2 0 {name=l_MCN2_dsb sig_type=std_logic lab=VGND}
+N 2210 260 2180 260 {lab=VAPWR}
+C {lab_pin.sym} 2180 260 0 0 {name=l_MCN2_g sig_type=std_logic lab=VAPWR}
+C {symbols/pfet_03v3.sym} 2460 260 0 0 {name=MCP3
 L=8.83u
 W=0.3u
 nf=1
@@ -875,15 +865,14 @@ sa=0 sb=0 sd=0
 model=pfet_03v3
 spiceprefix=X
 }
-N 1560 290 1590 290 {lab=VAPWR}
-C {lab_pin.sym} 1590 290 0 0 {name=l_MCP3_d sig_type=std_logic lab=VAPWR}
-N 1560 230 1590 230 {lab=VAPWR}
-C {lab_pin.sym} 1590 230 0 0 {name=l_MCP3_s sig_type=std_logic lab=VAPWR}
-N 1520 260 1490 260 {lab=VGND}
-C {lab_pin.sym} 1490 260 2 0 {name=l_MCP3_g sig_type=std_logic lab=VGND}
-N 1560 260 1590 260 {lab=VAPWR}
-C {lab_pin.sym} 1590 260 0 0 {name=l_MCP3_b sig_type=std_logic lab=VAPWR}
-C {symbols/pfet_03v3.sym} 1680 260 0 0 {name=MCP4
+N 2480 230 2510 230 {lab=VAPWR}
+N 2480 260 2510 260 {lab=VAPWR}
+N 2480 290 2510 290 {lab=VAPWR}
+N 2510 230 2510 320 {lab=VAPWR}
+C {lab_pin.sym} 2510 320 2 0 {name=l_MCP3_dsb sig_type=std_logic lab=VAPWR}
+N 2440 260 2410 260 {lab=VGND}
+C {lab_pin.sym} 2410 260 0 0 {name=l_MCP3_g sig_type=std_logic lab=VGND}
+C {symbols/pfet_03v3.sym} 2690 260 0 0 {name=MCP4
 L=8.99u
 W=1.5u
 nf=1
@@ -897,15 +886,14 @@ sa=0 sb=0 sd=0
 model=pfet_03v3
 spiceprefix=X
 }
-N 1700 290 1730 290 {lab=VAPWR}
-C {lab_pin.sym} 1730 290 0 0 {name=l_MCP4_d sig_type=std_logic lab=VAPWR}
-N 1700 230 1730 230 {lab=VAPWR}
-C {lab_pin.sym} 1730 230 0 0 {name=l_MCP4_s sig_type=std_logic lab=VAPWR}
-N 1660 260 1630 260 {lab=VGND}
-C {lab_pin.sym} 1630 260 2 0 {name=l_MCP4_g sig_type=std_logic lab=VGND}
-N 1700 260 1730 260 {lab=VAPWR}
-C {lab_pin.sym} 1730 260 0 0 {name=l_MCP4_b sig_type=std_logic lab=VAPWR}
-C {symbols/pfet_03v3.sym} 1820 260 0 0 {name=MCP5
+N 2710 230 2740 230 {lab=VAPWR}
+N 2710 260 2740 260 {lab=VAPWR}
+N 2710 290 2740 290 {lab=VAPWR}
+N 2740 230 2740 320 {lab=VAPWR}
+C {lab_pin.sym} 2740 320 2 0 {name=l_MCP4_dsb sig_type=std_logic lab=VAPWR}
+N 2670 260 2640 260 {lab=VGND}
+C {lab_pin.sym} 2640 260 0 0 {name=l_MCP4_g sig_type=std_logic lab=VGND}
+C {symbols/pfet_03v3.sym} 2920 260 0 0 {name=MCP5
 L=4.67u
 W=8u
 nf=1
@@ -919,11 +907,10 @@ sa=0 sb=0 sd=0
 model=pfet_03v3
 spiceprefix=X
 }
-N 1840 290 1870 290 {lab=VAPWR}
-C {lab_pin.sym} 1870 290 0 0 {name=l_MCP5_d sig_type=std_logic lab=VAPWR}
-N 1840 230 1870 230 {lab=VAPWR}
-C {lab_pin.sym} 1870 230 0 0 {name=l_MCP5_s sig_type=std_logic lab=VAPWR}
-N 1800 260 1770 260 {lab=VGND}
-C {lab_pin.sym} 1770 260 2 0 {name=l_MCP5_g sig_type=std_logic lab=VGND}
-N 1840 260 1870 260 {lab=VAPWR}
-C {lab_pin.sym} 1870 260 0 0 {name=l_MCP5_b sig_type=std_logic lab=VAPWR}
+N 2940 230 2970 230 {lab=VAPWR}
+N 2940 260 2970 260 {lab=VAPWR}
+N 2940 290 2970 290 {lab=VAPWR}
+N 2970 230 2970 320 {lab=VAPWR}
+C {lab_pin.sym} 2970 320 2 0 {name=l_MCP5_dsb sig_type=std_logic lab=VAPWR}
+N 2900 260 2870 260 {lab=VGND}
+C {lab_pin.sym} 2870 260 0 0 {name=l_MCP5_g sig_type=std_logic lab=VGND}

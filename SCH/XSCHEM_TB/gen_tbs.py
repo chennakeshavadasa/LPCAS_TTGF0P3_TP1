@@ -65,10 +65,10 @@ class Sch:
     def two(self, sym, x, y, name, value, n_top, n_bot, extra=""):
         """two-terminal device, vertical, top pin at y-30, bottom pin at y+30"""
         self.add(f"C {{{sym}}} {x} {y} 0 0 {{name={name} value=\"{value}\" {extra}}}")
-        self.add(f"N {x} {y - 30} {x} {y - 60} {{lab={n_top}}}")
-        self.add(f"N {x} {y + 30} {x} {y + 60} {{lab={n_bot}}}")
-        self.lab(x, y - 60, n_top, 3)
-        self.lab(x, y + 60, n_bot, 1)
+        self.add(f"N {x} {y - 30} {x} {y - 80} {{lab={n_top}}}")
+        self.add(f"N {x} {y + 30} {x} {y + 80} {{lab={n_bot}}}")
+        self.lab(x, y - 80, n_top, 2)
+        self.lab(x, y + 80, n_bot, 2)
 
     def dut(self, view, x, y, name, nets):
         sym = "TTGF0P3_LPCAS_FC_OTA_rcx.sym" if view == "rcx" else "TTGF0P3_LPCAS_FC_OTA.sym"
@@ -95,8 +95,8 @@ def dut_nets(inp, inn, out, bias="VBIAS"):
 
 
 def common(s):
-    s.two("vsource.sym", -600, -150, "VDD", "3.3", "VDD", "0")
-    s.two("res.sym", -450, -150, "RB", "2Meg", "VDD", "VBIAS", "footprint=1206 device=resistor m=1")
+    s.two("vsource.sym", -650, -420, "VDD", "3.3", "VDD", "0")
+    s.two("res.sym", -500, -420, "RB", "2Meg", "VDD", "VBIAS", "footprint=1206 device=resistor m=1")
 
 
 CTRL = {
@@ -180,24 +180,24 @@ def tb(kind, view):
     if kind in ("stb", "cmrr"):
         out = "VOUT" if kind == "stb" else "VOUT_DM"
         inn = "VINN" if kind == "stb" else "VINN_DM"
-        s.two("vsource.sym", -300, -150, "VIP", "dc 1.5 ac 1", "VICM", "0")
+        s.two("vsource.sym", -350, -420, "VIP", "dc 1.5 ac 1", "VICM", "0")
         s.dut(view, 0, 0, "x1", dut_nets("VICM", inn, out))
-        s.two("ind.sym", 400, -150, "LF", "1G", out, inn)
-        s.two("capa.sym", 520, -150, "CF", "1G", inn, "0", "m=1")
-        s.two("capa.sym", 640, -150, "CL", "50p", out, "0", "m=1")
+        s.two("ind.sym", 400, -420, "LF", "1G", out, inn)
+        s.two("capa.sym", 560, -420, "CF", "1G", inn, "0", "m=1")
+        s.two("capa.sym", 720, -420, "CL", "50p", out, "0", "m=1")
         if kind == "cmrr":
             s.dut(view, 0, 1150, "x2", dut_nets("VICM", "VINN_CM", "VOUT_CM"))
-            s.two("ind.sym", 400, 1000, "LF2", "1G", "VOUT_CM", "VINN_CM")
-            s.two("capa.sym", 520, 1000, "CF2", "1G", "VINN_CM", "VICM", "m=1")
-            s.two("capa.sym", 640, 1000, "CL2", "50p", "VOUT_CM", "0", "m=1")
+            s.two("ind.sym", 400, 730, "LF2", "1G", "VOUT_CM", "VINN_CM")
+            s.two("capa.sym", 560, 730, "CF2", "1G", "VINN_CM", "VICM", "m=1")
+            s.two("capa.sym", 720, 730, "CL2", "50p", "VOUT_CM", "0", "m=1")
     else:
         val = "dc 1.5 pulse(1 2 20u 10n 10n 100u 200u)" if kind == "dc_psrr_tran" else "1.5"
-        s.two("vsource.sym", -300, -150, "VIN", val, "VIN", "0")
+        s.two("vsource.sym", -350, -420, "VIN", val, "VIN", "0")
         if kind == "dc_psrr_tran":
             s.s = [x.replace('name=VDD value="3.3"', 'name=VDD value="dc 3.3 ac 1"') for x in s.s]
         s.dut(view, 0, 0, "x1", dut_nets("VIN", "VOUT", "VOUT"))
-        s.two("capa.sym", 400, -150, "CL", "50p", "VOUT", "0", "m=1")
-    s.code(800, -650, "SIM", CTRL[kind])
+        s.two("capa.sym", 400, -420, "CL", "50p", "VOUT", "0", "m=1")
+    s.code(950, -560, "SIM", CTRL[kind])
     s.save(os.path.join(HERE, f"tb_ota_{kind}_{view}.sch"))
 
 
