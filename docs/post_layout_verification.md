@@ -120,12 +120,20 @@ views: 0.214 V/µs. The settling time (5.2 µs) matches too.
 
 ## 5. Where the layout shows up
 
-* **PSRR at 1 MHz: 84.5 dB (schematic) vs 68.3 dB (RCX).** This is the likely cause. The extraction shows VDD
-  (VAPWR) coupling 10.5 fF onto the folding node `ip_rhs_dr` but only 8.3 fF onto `ip_lhs_dr`. At high frequency
-  the 2.2 fF difference injects supply ripple as a differential signal. A metal shield over the two folding nodes,
-  or more symmetric power routing over them, would recover most of it. At 10 Hz the two views agree (78.1 dB).
-* **CMRR at 1 MHz: 91.3 dB vs 73.5 dB.** The likely cause is the same kind of small coupling asymmetry on the
-  input and folding nodes. Below 10 kHz the CMRR is 97 dB in both views.
+* **PSRR at 1 MHz: 84.5 dB (schematic) vs 68.3 dB (RCX).** Above 100 kHz the PSRR depends on how well the supply
+  ripple currents of the two halves of the folded cascode cancel. That cancellation depends on the capacitance
+  balance between the folding nodes and the mirror node. The wiring adds 28.4 fF on `ip_lhs_dr`, 27.7 fF on
+  `vbp_diode` and 31.2 fF on `ip_rhs_dr`. Experiments on the extracted netlist (`layout_gen/sim/psrr_debug.py`):
+  * removing all VDD-to-signal coupling changes the 1 MHz PSRR by less than 1 dB;
+  * removing the signal-to-signal coupling recovers it to 77.5 dB;
+  * adding 10 fF on `ip_rhs_dr` raises it to 73.5 dB, and adding it on `ip_lhs_dr` lowers it.
+
+  At 10 Hz the two views agree (78.1 dB).
+* **CMRR at 1 MHz: 91.3 dB vs 73.5 dB.** The cause is the left/right asymmetry of the coupling between the
+  inputs, the folding nodes and the output (for example, `vout`/`vinn` 8.7 fF against `vbp_diode`/`vinp` 4.2 fF).
+  Making every mirrored pair of coupling capacitors equal brings the 1 MHz CMRR back to 84.6 dB. Below 10 kHz the
+  CMRR is 97 dB in both views. The bump near 1 MHz in the schematic curve is where the common-mode gain has a
+  cancellation notch (two common-mode paths of opposite sign); the parasitics move that notch.
 * **Everything else agrees within 1 %:** gain, UGF, phase margin (0.3 deg lower in RCX), current, swing (0.42 V
   to 3.21 V), systematic offset (0.114 mV) and settling time.
 
@@ -150,7 +158,21 @@ views: 0.214 V/µs. The settling time (5.2 µs) matches too.
   reproduces, so about 1.6 mV is the real figure. The xschem Monte Carlo bench shows the same: about 3.6 mV on
   the schematic view and 1.6 to 1.7 mV on the RCX view (the value varies a little from run to run).
 
-## 7. Running the simulations yourself
+## 7. Reliability: SOA asserts, EM and IR
+
+`layout_gen/sim/checks.py`, results in `docs/results/checks.json`.
+
+| Check | Condition | Result |
+|---|---|---|
+| SOA assert: max voltage between any two terminals of any device (limit 3.63 V, design manual 14.1) | 5 corners x VDD 3.0 / 3.3 / 3.6 V x -40 / 27 / 125 C, schematic and RCX | 3.600 V, 0 violations |
+| EM: current in each of the 414 extracted wire resistors vs a minimum-width metal1 wire (0.67 mA/um x 0.23 um at 125 C) and one via (0.18 mA) | RCX, ff, 3.6 V, 125 C | worst 11.8 uA: 7.6 % of the metal limit, 6.5 % of one via |
+| IR drop from the pins | RCX, ff, 3.6 V, 125 C | VAPWR 0.33 mV, VGND 0.42 mV |
+| Output range in transient (0.5 V to 3.0 V step) | ff, 3.6 V, 125 C | within the rails |
+| Saturation, signal path (Vds - Vdsat) | all 45 PVT points | all saturated. Smallest margin: M3/M4 (current sinks), 15 mV at fs, 3.0 V, 125 C; at least 0.1 V for every other signal device |
+
+The stacked bias devices M15, M17, M19 and M20 are in triode at every corner, as the stacked-bias design intends.
+
+## 8. Running the simulations yourself
 
 Requirements:
 
