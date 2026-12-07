@@ -89,6 +89,8 @@ spare area (all with Vgs = 0), all devices in one orientation. DRC (magic and KL
 ### Post-layout verification and runnable testbenches
 
 * [Layout, schematic vs RCX comparison and mismatch Monte Carlo](docs/post_layout_verification.md)
+* Slides: [OTA_layout_sch_vs_rcx.pdf](docs/OTA_layout_sch_vs_rcx.pdf) ([pptx](docs/OTA_layout_sch_vs_rcx.pptx))
+* Datasheet: [docs/info.md](docs/info.md)
 * xschem testbenches for the schematic and the RCX view: [SCH/XSCHEM_TB](SCH/XSCHEM_TB)
   (STB, CMRR, DC/PSRR/TRAN, Monte Carlo)
 
