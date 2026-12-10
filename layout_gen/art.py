@@ -5,7 +5,10 @@ at a corner would be a DRC error (notch / spacing), so every such corner gets a 
 centred on the corner, which overlaps both pixels by half a pixel. The rounded letters keep their shape and every
 step of the outline stays at least half a pixel (0.5 um or more), above the 0.3 um metal4 width and spacing.
 All shapes are floating metal.
+shloka() places the Devanagari dedication to Lord Shiva from the Sri Rudram, a bitmap made by make_shloka.py.
 """
+
+import os
 
 FONT = {
     "A": ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
@@ -139,6 +142,22 @@ def artwork(x0, y0, x1, y1):
     y -= 1500
     line("FOLDED CASCODE OTA  GF180MCU  2026", y, 1000)
     return rects
+
+
+SHLOKA_PITCH = 350                              # nm per pixel, as in make_shloka.py
+
+
+def shloka(x0, y0, x1, y1):
+    """rectangles (nm) of the Devanagari shloka (shloka.txt, from make_shloka.py) centred in the box"""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shloka.txt")
+    bm = [l.strip() for l in open(path) if l.strip() and not l.startswith("#")]
+    p = SHLOKA_PITCH
+    w, h = len(bm[0]) * p, len(bm) * p
+    assert w <= x1 - x0 and h <= y1 - y0, "shloka does not fit its box"
+    xl = (x0 + x1 - w) // 2 // 5 * 5
+    yt = (y0 + y1 + h) // 2 // 5 * 5
+    assert not diagonal_corners(bm), "shloka.txt has corner-only pixel contacts"
+    return [r for r in bitmap_rects(bm, xl, yt, p)]
 
 
 if __name__ == "__main__":                      # preview

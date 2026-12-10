@@ -17,6 +17,7 @@ Needs magic, netgen, klayout and `PDK_ROOT` with the gf180mcuD magic / netgen se
 | `gen_core.py` | OTA core: floorplan, common-centroid rows, dummies, decaps, m2 tracks, m3 buses |
 | `gen_top.py` | Tiny Tapeout tile: core placement, pad routing, power straps, artwork |
 | `art.py` | metal4 artwork: 5 x 7 pixel font with diagonal bridges, op-amp logo, frame (`python3 art.py out.png` previews it) |
+| `make_shloka.py`, `shloka.txt` | Devanagari shloka (Sri Rudram dedication to Lord Shiva): shaped text to a DRC-clean bitmap, stored so the build needs no font |
 | `run_rcx.sh` | full RC extraction of the tile for the post-layout simulations |
 | `mkref.py`, `mkref_top.py` | LVS reference netlists from the schematic netlist |
 | `sync_schematic.py` | dummies / decaps into the xschem schematics and the netlist |

@@ -8,6 +8,8 @@
   of the tile (VGND x = 4 um, VAPWR x = 18 um, VDPWR x = 32 um, 10 um wide, metal4).
 * Artwork (art.py): lab, institute and author names, an op-amp logo and a frame in floating metal4, in the free
   area above the core and the power straps (x 56 to 322 um, y 166 to 318 um).
+* Shloka (make_shloka.py): the Sri Rudram dedication to Lord Shiva in Devanagari, floating metal4, in the free
+  area left of the core between the pad routes and the power straps (x 56 to 264 um, y 42 to 146 um).
 """
 import json
 import os
@@ -15,7 +17,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from lay180 import Layout, sn
-from art import artwork
+from art import artwork, shloka
 
 TOP = "tt_um_LPCAS_TTGF0P3_TP1"
 CORE = "tt_um_LPCAS_TTGF0P3_TP1_ota_core"
@@ -69,6 +71,12 @@ t.via_array("via3", 18000 + 1000, Y_PWR - PW // 2, 18000 + SW - 1000, Y_PWR + PW
 ART_BOX = (56000, 166000, 322000, 318000)
 assert ART_BOX[1] > Y_PWR + PW // 2 + 5000, "artwork too close to the power straps"
 for r in artwork(*ART_BOX):
+    t.rect("metal4", *r)
+SHLOKA_BOX = (56000, 42000, 264000, 146000)
+assert SHLOKA_BOX[3] < Y_GND - PW // 2 - 5000, "shloka too close to the VGND strap"
+assert SHLOKA_BOX[2] < CX + X0 - 5000, "shloka too close to the core"
+assert SHLOKA_BOX[1] > max(JOG.values()) + SIGW + 5000, "shloka too close to the pad routes"
+for r in shloka(*SHLOKA_BOX):
     t.rect("metal4", *r)
 
 # ------------------------------------------------------------------------------------ tcl

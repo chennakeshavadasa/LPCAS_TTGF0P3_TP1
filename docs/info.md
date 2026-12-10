@@ -148,6 +148,8 @@ same orientation (single gate, source left, drain right).
 - Power runs on metal3 buses over the rings, strapped to the tile's metal4 stripes.
 - The free area above the core carries the lab, institute and author names in metal4 (DRC clean, floating, more
   than 8 um from the circuit).
+- Left of the core, the dedication to Lord Shiva from the Sri Rudram ("Om namaste astu bhagavan
+  vishveshvaraya ...") is written in Devanagari in metal4 (see the figure below).
 
 ![Tile artwork](figures/datasheet/layout_art.png)
 - The layout is produced by a script (`layout_gen/`), which also runs DRC and LVS.
